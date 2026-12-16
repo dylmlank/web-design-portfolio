@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Family Dental — example site</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#1f6f68;--deep:#14403c;--mint:#e4f1ec;--cream:#fbfaf6;--coral:#e8765c;--text:#33413f}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Nunito Sans",sans-serif;background:var(--cream);color:var(--text);line-height:1.65}
+h1,h2,h3{font-family:Lora,serif;color:var(--deep);line-height:1.2;font-weight:600}
+a{color:var(--teal)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid #dde8e4}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.brand{font:600 1.2rem Lora,serif;color:var(--deep);text-decoration:none}
+.links{display:flex;gap:24px;align-items:center}
+.links a{text-decoration:none;font-weight:600;color:var(--text)}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border:0;border-radius:99px;padding:12px 24px;font-size:.95rem;font-family:inherit;cursor:pointer}
+.links a.btn{color:#fff;padding:9px 18px}
+.btn:hover{background:var(--deep)}
+.btn.line{background:none;color:var(--teal);border:2px solid var(--teal);padding:10px 22px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding-top:76px;padding-bottom:76px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.hero p{font-size:1.15rem;margin:18px 0 28px;max-width:470px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.art{background:var(--mint);border-radius:48% 52% 45% 55%/55% 45% 55% 45%;aspect-ratio:1;display:grid;place-items:center}
+.art svg{width:58%}
+section{padding:72px 0}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);text-align:center;margin-bottom:36px}
+.band{background:var(--mint)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;padding:26px;border:1px solid #dde8e4}
+.card h3{margin-bottom:8px;font-size:1.15rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 0;border-bottom:1px solid #dde8e4}td+td{text-align:right;font-weight:800}
+form{background:#fff;border:1px solid #dde8e4;border-radius:18px;padding:28px;display:grid;gap:14px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:5px}
+input,select{font:inherit;padding:11px 13px;border:1px solid #c5d8d2;border-radius:10px;background:var(--cream)}
+#msg{font-weight:800;color:var(--teal);min-height:1.6em}
+footer{background:var(--deep);color:#d5e8e2;text-align:center;padding:34px 22px 62px;font-size:.92rem}
+.note{position:fixed;left:10px;bottom:10px;z-index:20;font-size:11px;background:#000d;color:#fff;border-radius:99px;padding:5px 11px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:1fr}.hero{padding-top:44px;padding-bottom:44px}.art{max-width:300px;width:100%;margin:0 auto}.links a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Example site · fictional business · built by Dylan Lankford</div>
+<nav><div class="wrap">
+  <a class="brand" href="#">Larkspur Family Dental</a>
+  <div class="links"><a href="#services">Services</a><a href="#visit">Hours</a><a class="btn" href="#book">Book a visit</a></div>
+</div></nav>
+<header class="wrap hero">
+  <div>
+    <h1>Gentle dentistry for the whole family.</h1>
+    <p>Cleanings, fillings and kids' first visits in a calm office where we explain everything before we do it.</p>
+    <div class="row"><a class="btn" href="#book">Request an appointment</a><a class="btn line" href="tel:+14255550129">(425) 555-0129</a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 100 100" fill="#fff" stroke="#1f6f68" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M30 14c8 0 12 6 20 6s12-6 20-6c13 0 20 11 17 25-2 10-6 13-8 24-2 12-3 23-10 23s-6-25-19-25-12 25-19 25-8-11-10-23c-2-11-6-14-8-24-3-14 4-25 17-25z"/>
+      <path d="M38 46q12 11 24 0" fill="none"/><circle cx="38" cy="36" r="2" fill="#1f6f68"/><circle cx="62" cy="36" r="2" fill="#1f6f68"/>
+    </svg>
+  </div>
+</header>
+<section class="band" id="services"><div class="wrap">
+  <h2>What we do</h2>
+  <div class="cards">
+    <div class="card"><h3>Checkups &amp; cleanings</h3><p>Twice-a-year visits with digital X-rays when you need them.</p></div>
+    <div class="card"><h3>Kids' dentistry</h3><p>Short, friendly first visits so going to the dentist feels normal.</p></div>
+    <div class="card"><h3>Fillings &amp; crowns</h3><p>Tooth-colored repairs that match the rest of your smile.</p></div>
+    <div class="card"><h3>Same-week emergencies</h3><p>Chipped tooth or sudden pain? Call and we'll fit you in.</p></div>
+  </div>
+</div></section>
+<section id="visit"><div class="wrap cols">
+  <div>
+    <h2 style="text-align:left">Office hours</h2>
+    <table>
+      <tr><td>Monday – Thursday</td><td>8am – 5pm</td></tr>
+      <tr><td>Friday</td><td>8am – 1pm</td></tr>
+      <tr><td>Saturday</td><td>By appointment</td></tr>
+      <tr><td>Sunday</td><td>Closed</td></tr>
+    </table>
+    <p style="margin-top:18px">48 Example Lane, Suite 2<br>Most insurance plans welcome. Ask us about yours.</p>
+  </div>
+  <form id="book">
+    <h3>Request a visit</h3>
+    <label>Your name<input required autocomplete="name"></label>
+    <label>Phone<input type="tel" required autocomplete="tel"></label>
+    <label>Reason<select><option>Cleaning and checkup</option><option>New patient</option><option>Tooth pain</option><option>Something else</option></select></label>
+    <button class="btn" type="submit">Send request</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+<footer>Larkspur Family Dental · (425) 555-0129<br>An example website. This business does not exist.</footer>
+<script>
+document.getElementById('book').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('msg').textContent = 'This is an example site, so nothing was sent.';
+});
+</script>
+</body>
+</html>

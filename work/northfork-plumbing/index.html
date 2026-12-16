@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northfork Plumbing — example site</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#10243e;--red:#c8371e;--gray:#f2f4f7;--line:#dde2e9;--text:#33415a}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{font-family:Rubik,sans-serif;color:var(--text);line-height:1.6;background:#fff}
+h1,h2,h3{color:var(--navy);line-height:1.15;font-weight:800}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.top{background:var(--red);color:#fff;text-align:center;font-weight:500;font-size:.9rem;padding:7px 12px}
+nav{position:sticky;top:0;z-index:10;background:var(--navy)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+nav a{color:#fff;text-decoration:none;font-weight:500}
+.brand{font-weight:800;font-size:1.2rem;text-transform:uppercase;letter-spacing:.03em}
+.links{display:flex;gap:22px;align-items:center}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:700 .98rem Rubik,sans-serif;border:0;border-radius:6px;padding:13px 22px;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.dark{background:var(--navy)}
+.hero{background:var(--gray);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding-top:66px;padding-bottom:66px;align-items:start}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.8rem)}
+.hero p{font-size:1.12rem;margin:16px 0 24px}
+.checks{list-style:none;display:grid;gap:8px;margin-bottom:28px;font-weight:500}
+.checks li::before{content:"✔";color:var(--red);margin-right:10px}
+form{background:#fff;border-top:6px solid var(--red);border-radius:10px;box-shadow:0 14px 40px #10243e1f;padding:28px;display:grid;gap:13px}
+label{font-size:.88rem;font-weight:500;display:grid;gap:5px;color:var(--navy)}
+input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:6px}
+#msg{font-weight:700;color:var(--red);min-height:1.6em}
+section{padding:70px 0}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:30px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 36px}
+.item{border-top:3px solid var(--navy);padding:18px 0 28px}
+.item h3{font-size:1.2rem;margin-bottom:6px}
+.steps{background:var(--navy);color:#cdd8e8}
+.steps h2,.steps h3{color:#fff}
+.steps .list{counter-reset:s}
+.steps .item{border-color:var(--red);counter-increment:s}
+.steps h3::before{content:counter(s) ". "}
+.areas{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.areas li{border:1px solid var(--line);background:var(--gray);border-radius:99px;padding:8px 18px;font-weight:500}
+.cta{background:var(--gray);text-align:center}
+footer{background:#0a1829;color:#8fa1bd;text-align:center;padding:30px 22px 62px;font-size:.9rem}
+.note{position:fixed;left:10px;bottom:10px;z-index:20;font-size:11px;background:#000d;color:#fff;border-radius:99px;padding:5px 11px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px}.links a:not(.btn){display:none}.brand{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Example site · fictional business · built by Dylan Lankford</div>
+<div class="top">Burst pipe? We answer the phone 24 hours a day.</div>
+<nav><div class="wrap">
+  <a class="brand" href="#">Northfork Plumbing</a>
+  <div class="links"><a href="#services">Services</a><a href="#areas">Areas</a><a class="btn" href="tel:+14255550186">(425) 555-0186</a></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Plumbing fixed right the first visit.</h1>
+    <p>Drains, water heaters, leaks and remodel plumbing for homes on the Eastside.</p>
+    <ul class="checks"><li>Price quoted before work starts</li><li>Shoe covers on, mess cleaned up</li><li>A real person answers, day or night</li></ul>
+    <a class="btn dark" href="#services">See what we fix</a>
+  </div>
+  <form id="quote">
+    <h3>Get a free estimate</h3>
+    <label>Name<input required autocomplete="name"></label>
+    <label>Phone<input type="tel" required autocomplete="tel"></label>
+    <label>What's going on?<textarea rows="3" required></textarea></label>
+    <button class="btn" type="submit">Request my estimate</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></header>
+<section id="services"><div class="wrap">
+  <h2>What we fix</h2>
+  <div class="list">
+    <div class="item"><h3>Clogged drains</h3><p>Kitchen, bath and main line, cleared and camera-checked.</p></div>
+    <div class="item"><h3>Water heaters</h3><p>Repair or replace, tank and tankless.</p></div>
+    <div class="item"><h3>Leaks &amp; burst pipes</h3><p>Found quickly, repaired properly, walls protected.</p></div>
+    <div class="item"><h3>Toilets &amp; faucets</h3><p>Running, dripping or wobbling, sorted in one trip.</p></div>
+    <div class="item"><h3>Sump pumps</h3><p>Installed and tested before the rainy season.</p></div>
+    <div class="item"><h3>Remodels</h3><p>Rough-in and finish plumbing for kitchens and baths.</p></div>
+  </div>
+</div></section>
+<section class="steps"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="list">
+    <div class="item"><h3>Call or send the form</h3><p>Tell us what's happening. We give you a time window.</p></div>
+    <div class="item"><h3>Get a price</h3><p>We look, explain the problem and quote it before touching a wrench.</p></div>
+    <div class="item"><h3>Done and cleaned up</h3><p>We fix it, test it and leave the floor how we found it.</p></div>
+  </div>
+</div></section>
+<section id="areas"><div class="wrap">
+  <h2>Where we work</h2>
+  <ul class="areas"><li>Issaquah</li><li>Sammamish</li><li>Redmond</li><li>Bellevue</li><li>Fall City</li><li>Carnation</li><li>Snoqualmie</li></ul>
+</div></section>
+<section class="cta"><div class="wrap">
+  <h2>Water where it shouldn't be?</h2>
+  <a class="btn" href="tel:+14255550186">Call (425) 555-0186</a>
+</div></section>
+<footer>Northfork Plumbing · An example website. This business does not exist.</footer>
+<script>
+document.getElementById('quote').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('msg').textContent = 'This is an example site, so nothing was sent.';
+});
+</script>
+</body>
+</html>
