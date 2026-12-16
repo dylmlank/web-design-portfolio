@@ -1023,7 +1023,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   <h2 class="reveal">Let's build your website</h2>
   <p class="reveal">Tell me about your business and I'll send you a free, no-pressure quote — usually within a day. Proudly serving Issaquah, WA and the surrounding Eastside.</p>
   <div class="reveal">
-    <form class="quote-form" id="quoteForm" action="https://formsubmit.co/dylmlank@gmail.com" method="POST">
+    <form class="quote-form" id="quoteForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="548e94c7-4e43-427a-963a-eb5f90666c8b">
       <div class="form-row">
         <div class="field">
           <label for="qf-name">Your name <span class="req">*</span></label>
@@ -1059,10 +1060,10 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         <label for="qf-message">Tell me about your business <span class="req">*</span></label>
         <textarea id="qf-message" name="message" required placeholder="What you do, who your customers are, and anything you'd like the site to do (booking, quotes, gallery, etc.)"></textarea>
       </div>
-      <input type="hidden" name="_subject" value="New website quote request">
+      <input type="hidden" name="subject" value="New website quote request">
       <div class="hp-field" aria-hidden="true">
         <label for="qf-company">Leave this field empty</label>
-        <input type="text" id="qf-company" name="_honey" tabindex="-1" autocomplete="off">
+        <input type="checkbox" id="qf-company" name="botcheck" tabindex="-1" autocomplete="off">
       </div>
       <button type="submit" class="btn btn-primary" id="quoteSubmit">Send my free quote request</button>
       <p class="form-status" id="quoteStatus" role="status" aria-live="polite"></p>
@@ -1184,7 +1185,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     quoteSubmit.disabled = true;
     quoteSubmit.textContent = 'Sending…';
 
-    fetch(quoteForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+    fetch(quoteForm.action, {
       method: 'POST',
       body: new FormData(quoteForm),
       headers: { Accept: 'application/json' }
@@ -1192,7 +1193,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (!res.ok) throw new Error('Bad response');
       return res.json();
     }).then(function (data) {
-      // FormSubmit can answer 200 and still refuse, so check its success flag.
+      // The form service can answer 200 and still refuse, so check its success flag.
       if (String(data.success) !== 'true') throw new Error(data.message || 'Not sent');
       quoteForm.innerHTML =
         '<div class="form-success">' +
