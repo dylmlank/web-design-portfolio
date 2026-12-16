@@ -4,185 +4,426 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ironcrest Roofing — example site</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--night:#0a1120;--hi:#ffc400;--paper:#f4f1ea}
+:root{--paper:#f1ecdf;--ink:#1b2f6b;--soft:#1b2f6b99;--hi:#ff5b14;--wood:#c98b4a}
+html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
-body{background:var(--night);color:#fff;font-family:Archivo,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.92;text-transform:uppercase}
-.note{position:fixed;left:10px;bottom:10px;z-index:30;font-size:11px;background:#000c;border:1px solid #fff3;border-radius:99px;padding:5px 11px}
-.hero{height:100svh;min-height:560px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;background:linear-gradient(#04070e,#152440)}
-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#flash{position:absolute;inset:0;background:#cfe0ff;opacity:0;pointer-events:none}
-.hero>div:not(#flash){position:relative;z-index:2}
-h1{font-size:clamp(3.4rem,14vw,12rem)}
-h1 span{display:block;overflow:hidden}
-h1 b{display:block;font-weight:400;animation:slam .8s cubic-bezier(.16,1.4,.3,1) both}
-h1 span+span b{color:var(--hi);animation-delay:.25s}
-@keyframes slam{from{transform:translateY(110%) skewY(8deg)}}
-.hero p{font-size:clamp(1rem,2.4vw,1.5rem);margin:20px 0 26px;max-width:560px}
-.cta{display:inline-block;background:var(--hi);color:var(--night);padding:17px 30px;font-weight:600;text-decoration:none;text-transform:uppercase;letter-spacing:.05em;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:transform .2s}
-.cta:hover{transform:scale(1.07)}
-.tape{background:repeating-linear-gradient(-45deg,var(--hi) 0 26px,#111 26px 52px);height:30px}
-.build{height:560vh}
-.stick{position:sticky;top:0;height:100svh;overflow:hidden}
-#sky{position:absolute;inset:0;background:linear-gradient(#111c33,#26395c)}
-#day{position:absolute;inset:0;background:linear-gradient(#59b7ff,#d9f1ff);opacity:0}
-#sun{position:absolute;right:8vw;bottom:0;width:150px;height:150px;border-radius:50%;background:var(--hi);box-shadow:0 0 90px 40px #ffc40088}
-#house{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(98vw,900px);height:auto}
-.hud{position:absolute;left:6vw;top:6vh;right:6vw;z-index:3;text-shadow:0 2px 14px #000a}
-.hud .big{font-size:clamp(2rem,7vw,5.5rem)}
-.hud p{font-size:clamp(1rem,2vw,1.3rem);margin-top:10px;max-width:520px}
-.bar{height:8px;background:#fff3;margin-top:16px;max-width:420px}.bar i{display:block;height:100%;width:100%;background:var(--hi);transform-origin:left;transform:scaleX(0)}
-.compare{background:var(--paper);color:var(--night);padding:100px 6vw}
-h2{font-size:clamp(2.2rem,7vw,5.5rem);margin-bottom:36px}
-.ba{position:relative;aspect-ratio:16/8;max-width:1100px;margin:auto;overflow:hidden;border:8px solid var(--night);touch-action:pan-y}
-.ba svg{position:absolute;inset:0;width:100%;height:100%}
-#after{clip-path:inset(0 0 0 50%)}
-.handle{position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:var(--hi);pointer-events:none}
-.handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--hi);padding:14px 16px;border-radius:99px;white-space:nowrap;font-size:13px}
-.tag{position:absolute;top:12px;padding:6px 14px;background:var(--night);color:#fff;font-weight:600;font-size:13px}
-input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
-.ba:focus-within{outline:4px solid var(--hi)}
-.end{padding:120px 6vw;text-align:center}
-.end h2 em{font-style:normal;color:var(--hi)}
-.end p{margin-bottom:30px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.build{height:100svh}}
+body{background-color:var(--paper);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:15px;
+  background-image:linear-gradient(#1b2f6b17 1px,transparent 1px),linear-gradient(90deg,#1b2f6b17 1px,transparent 1px),linear-gradient(#1b2f6b0c 1px,transparent 1px),linear-gradient(90deg,#1b2f6b0c 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;line-height:.95;letter-spacing:-.01em}
+.serif em{color:var(--hi)}
+.hand{font-family:Caveat,cursive;color:var(--hi)}
+.lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.note{position:fixed;left:10px;bottom:10px;z-index:40;font-size:11px;background:var(--ink);color:var(--paper);border-radius:99px;padding:5px 11px}
+.sheet{border:1.5px solid var(--ink);margin:18px;position:relative}
+.sheet::before{content:attr(data-sheet);position:absolute;top:-1px;right:-1px;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.14em;padding:6px 12px}
+/* hero */
+.hero{min-height:calc(100svh - 36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:3vw;padding:64px 4vw 40px}
+h1{font-size:clamp(3.2rem,7.4vw,7.6rem)}
+.hero .lede{max-width:440px;margin:22px 0 26px;line-height:1.6}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:600 13px "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;background:var(--paper);box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.go{background:var(--hi);color:#fff;border-color:var(--ink)}
+.draw{position:relative;aspect-ratio:600/480;width:100%}
+.draw svg,.draw canvas{position:absolute;inset:0;width:100%;height:100%}
+.ink{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:1;stroke:var(--soft)}
+.ink.drawn{stroke-dasharray:1;stroke-dashoffset:1;animation:pen 1.3s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes pen{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fadein .6s forwards}
+@keyframes fadein{to{opacity:1}}
+svg text{fill:var(--ink);font:12px "IBM Plex Mono"}
+svg .h{font:600 26px Caveat;fill:var(--hi)}
+.weather{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.weather button{font:600 12px "IBM Plex Mono";letter-spacing:.06em;padding:8px 12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-transform:uppercase}
+.weather button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#caption{margin-top:10px;min-height:2.6em;font-size:13px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:34px 4vw;border-right:1.5px solid var(--ink)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:400 clamp(3rem,7vw,6rem) "Instrument Serif";line-height:1}
+/* anatomy */
+.anat{height:520vh}
+.anat .stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;padding:0 5vw;gap:3vw;overflow:hidden}
+.panel .num{font:400 clamp(5rem,12vw,10rem) "Instrument Serif";line-height:.8;color:var(--hi)}
+.panel h2{font-size:clamp(2.4rem,5vw,4.4rem);margin:10px 0}
+.panel p{max-width:420px;line-height:1.6}
+.panel .spec{margin-top:12px;display:inline-block;border:1.5px dashed var(--ink);padding:6px 10px;font-size:12px}
+.stage{perspective:1400px;display:grid;place-items:center;height:100%}
+.iso{--s:min(44vmin,400px);left:-50px;--rz:-40deg;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(var(--rz))}
+.layer{position:absolute;inset:0;transform-style:preserve-3d;outline:1.5px solid var(--ink);transition:outline-color .3s,opacity .35s}
+.layer.on{outline:3px solid var(--hi)}
+.layer.dim{opacity:.1}
+.tag{position:absolute;left:100%;top:100%;white-space:nowrap;transform-origin:0 0;font-size:11px;letter-spacing:.08em;padding-left:32px;pointer-events:none}
+.tag::before{content:"";position:absolute;left:4px;top:.7em;width:22px;border-top:1.5px solid currentColor}
+.layer.on .tag{color:var(--hi);font-weight:600}
+/* materials */
+.mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw;align-items:center;padding:90px 5vw}
+.mat h2{font-size:clamp(2.6rem,6vw,5.4rem)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0}
+.picks button{text-align:left;padding:14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s}
+.picks button:hover{transform:translateY(-3px)}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.picks i{display:block;height:28px;margin-bottom:8px;border:1.5px solid currentColor}
+.life{height:14px;border:1.5px solid var(--ink);margin:10px 0 6px}
+.life i{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--hi) 0 6px,#ff8a52 6px 12px);transition:width .8s cubic-bezier(.3,1.4,.5,1)}
+.tentstage{height:460px;perspective:1100px;position:relative;cursor:grab;touch-action:pan-y;user-select:none}
+.tentstage:active{cursor:grabbing}
+.tent{position:absolute;left:50%;top:38%;width:340px;height:190px;margin-left:-170px;transform-style:preserve-3d;transform-origin:50% 55px}
+.pane{position:absolute;inset:0;transform-origin:50% 0;outline:1.5px solid var(--ink);background:var(--tex)}
+.gable{position:absolute;top:0;width:311px;height:109px;margin-left:-155.5px;transform-origin:50% 0;transform:rotateY(90deg);clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(0deg,#e5dcc6 0 10px,#cfc3a7 10px 11px)}
+.shadow{position:absolute;left:50%;bottom:40px;width:360px;height:40px;margin-left:-180px;border-radius:50%;background:radial-gradient(#1b2f6b40,transparent 70%)}
+.drag{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:22px}
+/* end */
+.end{display:grid;place-items:center;text-align:center;padding:120px 5vw 140px;position:relative}
+.end h2{font-size:clamp(3.4rem,10vw,9rem)}
+.stamp{width:170px;height:170px;margin-bottom:26px;animation:turn 18s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.stamp text{font:600 13px "IBM Plex Mono";fill:var(--hi)}
+.end .hand{font-size:30px;margin:18px 0 26px}
+/* drafting crosshair */
+.xh{position:fixed;inset:0;pointer-events:none;z-index:35}
+.xh i{position:absolute;background:#ff5b1455}
+.xh .v{top:0;bottom:0;width:1px}.xh .hz{left:0;right:0;height:1px}
+.xh span{position:absolute;font-size:10px;background:var(--paper);border:1px solid var(--hi);color:var(--hi);padding:2px 5px;white-space:nowrap}
+@media(hover:none){.xh{display:none}}
+@media(max-width:820px){
+  .hero,.mat{grid-template-columns:1fr}
+  .anat .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:7vh}
+  .panel .num{font-size:4.4rem}.panel p{font-size:13px}
+  .iso{--s:min(58vw,300px);left:0}.tag{display:none}
+  .stat{padding:44px 4vw 24px}
+  .tentstage{height:340px}.tent{transform:scale(.72)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.ink.drawn{stroke-dashoffset:0}.fade{opacity:1}.anat{height:auto}.anat .stick{position:static;height:auto;min-height:100svh;padding:60px 5vw}}
 </style>
 </head>
 <body>
 <div class="note">Example site · fictional business · built by Dylan Lankford</div>
-<header class="hero">
-  <canvas id="rain" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
+<div class="xh" aria-hidden="true"><i class="v" id="xv"></i><i class="hz" id="xhz"></i><span id="xl"></span></div>
+
+<header class="sheet hero" data-sheet="SHEET 01 / 04 — ELEVATION">
   <div>
-    <h1><span><b>Let it</b></span><span><b>pour.</b></span></h1>
-    <p>Ironcrest builds roofs for Washington winters. Scroll to watch one go up before the storm ends.</p>
-    <a class="cta" href="#build">Watch the build ↓</a>
+    <div class="lbl">Ironcrest Roofing Co. · Eastside, WA</div>
+    <h1 class="serif" style="margin-top:18px">Built for the <em>weather</em> you actually get.</h1>
+    <p class="lede">Every roof we put on is drawn, measured and built for Washington winters. Pick the weather and watch where it goes.</p>
+    <div class="btns">
+      <a class="btn go" href="#end">Book a free inspection</a>
+      <a class="btn" href="#anatomy">How a roof is built ↓</a>
+    </div>
+  </div>
+  <div>
+    <div class="draw">
+      <svg viewBox="0 0 600 480" role="img" aria-label="A line drawing of a house with measurements and notes">
+        <g id="lines">
+          <path class="ink" d="M20 430H580"/>
+          <path class="ink" d="M120 250V430M480 250V430"/>
+          <path class="ink" d="M262 430V330H338V430"/>
+          <path class="ink" d="M160 300H230V370H160ZM370 300H440V370H370Z"/>
+          <path class="ink thin" d="M195 300V370M160 335H230M405 300V370M370 335H440"/>
+          <path class="ink" d="M380 160V100H420V190"/>
+          <path class="ink" d="M72 272L300 100L528 272L528 284L300 114L72 284Z" style="fill:var(--paper)"/>
+          <path class="ink thin" d="M128 244H472M170 213H430M211 182H389M252 151H348"/>
+          <path class="ink thin" d="M120 452H480M120 444V460M480 444V460"/>
+          <path class="ink thin" d="M540 272V180H418"/>
+          <path class="ink thin" d="M560 284L560 100"/>
+          <path class="ink" d="M86 330Q70 300 92 276" style="stroke:var(--hi)"/>
+          <path class="ink" d="M300 60Q300 80 300 96" style="stroke:var(--hi)"/>
+        </g>
+        <g class="fade" style="animation-delay:1.6s">
+          <text x="300" y="472" text-anchor="middle">36′-0″ WIDTH</text>
+          <text x="570" y="156" transform="rotate(90 570 156)">8/12 PITCH</text>
+          <text class="h" x="10" y="352">ice &amp; water</text><text class="h" x="32" y="374">shield</text>
+          <text class="h" x="236" y="48">ridge vent</text>
+        </g>
+      </svg>
+      <canvas id="sky" aria-hidden="true"></canvas>
+    </div>
+    <div class="weather" role="group" aria-label="Pick the weather">
+      <span class="lbl" style="margin-right:6px">Weather:</span>
+      <button aria-pressed="true" data-w="rain">☂ Rain</button>
+      <button aria-pressed="false" data-w="snow">❄ Snow</button>
+      <button aria-pressed="false" data-w="wind">≋ Wind</button>
+      <button aria-pressed="false" data-w="sun">☀ Sun</button>
+    </div>
+    <p id="caption" role="status"></p>
   </div>
 </header>
-<div class="tape"></div>
-<section class="build" id="build">
+
+<section class="sheet stats" data-sheet="SHEET 02 / 04 — RECORD">
+  <div class="stat"><b data-count="1240">0</b><span class="lbl">Roofs built</span></div>
+  <div class="stat"><b data-count="28">0</b><span class="lbl">Years on the Eastside</span></div>
+  <div class="stat"><b data-count="50">0</b><span class="lbl">Year warranty, max</span></div>
+</section>
+
+<section class="sheet anat" id="anatomy" data-sheet="SHEET 03 / 04 — SECTION">
   <div class="stick">
-    <div id="sky"></div><div id="day"></div><div id="sun"></div>
-    <div class="hud">
-      <div class="big" id="title">Bare frame</div>
-      <p id="line">Every good roof starts with what's underneath.</p>
-      <div class="bar"><i id="bar"></i></div>
+    <div class="panel" aria-live="polite">
+      <div class="num" id="anum">06</div>
+      <h2 class="serif" id="aname">Six layers between you and the rain.</h2>
+      <p id="adesc">Scroll, and we'll take a roof apart for you, one layer at a time.</p>
+      <span class="spec" id="aspec">SCROLL ↓</span>
     </div>
-    <svg id="house" viewBox="0 0 900 560" role="img" aria-label="A roof being built on a house layer by layer">
-      <rect x="0" y="530" width="900" height="30" fill="#1f5c3a"/>
-      <rect x="170" y="300" width="560" height="232" fill="#e8ded0"/>
-      <rect x="410" y="400" width="80" height="132" fill="#8a3b2a"/>
-      <g id="windows" fill="#ffd66b"><rect x="225" y="360" width="110" height="85"/><rect x="565" y="360" width="110" height="85"/></g>
-      <g id="frame" stroke="#c08a4e" stroke-width="10" fill="none"><path d="M140 304L450 110L760 304Z"/><path d="M295 207V304M450 110V304M605 207V304M295 207L450 304L605 207"/></g>
-      <path id="deck" d="M140 304L450 110L760 304Z" fill="#b07c45"/>
-      <clipPath id="tri"><path d="M128 308L450 104L772 308Z"/></clipPath>
-      <g clip-path="url(#tri)"><g id="under"><rect x="100" y="90" width="700" height="220" fill="#343a46"/><path d="M100 150H800M100 205H800M100 260H800" stroke="#59616f" stroke-width="3"/></g><g id="shingles"></g></g>
-      <path id="ridge" d="M126 310L450 104L774 310" fill="none" stroke="#ffc400" stroke-width="18" stroke-linejoin="round" pathLength="1"/>
-    </svg>
+    <div class="stage"><div class="iso" id="iso"></div></div>
   </div>
 </section>
-<section class="compare">
-  <h2>Drag the difference</h2>
-  <div class="ba">
-    <svg id="before" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <svg id="after" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <span class="tag" style="left:12px">Before</span><span class="tag" style="right:12px">After</span>
-    <div class="handle" id="handle"></div>
-    <input type="range" id="slide" min="0" max="100" value="50" aria-label="Compare the roof before and after">
+
+<section class="sheet mat" data-sheet="SHEET 04 / 04 — MATERIALS">
+  <div>
+    <div class="lbl">Try it on</div>
+    <h2 class="serif" style="margin-top:12px">Pick a roof. <em>Spin it.</em></h2>
+    <div class="picks" id="picks" role="group" aria-label="Roof material"></div>
+    <div class="lbl">Expected life: <b id="years"></b></div>
+    <div class="life"><i id="lifebar"></i></div>
+    <p id="mnote" style="line-height:1.6"></p>
+  </div>
+  <div class="tentstage" id="tentstage" aria-label="A 3D roof you can drag to spin" role="img">
+    <div class="shadow"></div>
+    <div class="tent" id="tent">
+      <div class="pane" style="transform:rotateX(55deg)"></div>
+      <div class="pane" style="transform:rotateX(-55deg)"></div>
+      <div class="gable" style="left:0"></div>
+      <div class="gable" style="left:340px"></div>
+    </div>
+    <div class="drag hand">← drag me →</div>
   </div>
 </section>
-<div class="tape"></div>
-<section class="end">
-  <h2>Stay <em>dry.</em></h2>
-  <p>Free roof inspections · Serving the Eastside · (425) 555-0177</p>
-  <a class="cta" href="#">Back to the top ↑</a>
+
+<section class="end" id="end">
+  <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+    <circle cx="100" cy="100" r="96" fill="none" stroke="#ff5b14" stroke-width="2"/>
+    <circle cx="100" cy="100" r="60" fill="none" stroke="#ff5b14" stroke-width="1.5"/>
+    <text><textPath href="#ring" textLength="484">IRONCREST ROOFING · EST. 1998 · EASTSIDE WA ·</textPath></text>
+    <path d="M62 112L100 76L138 112M74 112V132H126V112" fill="none" stroke="#ff5b14" stroke-width="3"/>
+  </svg>
+  <h2 class="serif">Signed, sealed, <em>dry.</em></h2>
+  <p class="hand">free inspection · no pressure · we bring the ladder</p>
+  <a class="btn go" href="#">Call (425) 555-0177</a>
 </section>
+
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const $ = id => document.getElementById(id);
-const NS = 'http://www.w3.org/2000/svg';
-const add = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-const rnd = i => { const v = Math.sin(i * 99.7) * 43758.5; return v - Math.floor(v); };
 
-// shingles, laid bottom row first; each flies in from its own direction
-const shingles = [];
-for (let row = 0; row < 10; row++) for (let col = 0; col < 18; col++) {
-  const n = shingles.length;
-  const el = add($('shingles'), 'path', { d: 'M0 0h42v18q-21 10 -42 0z', fill: ['#8e2f25', '#a63a2c', '#7a271f'][(row + col) % 3], stroke: '#4d1711' });
-  shingles.push({ el, x: 90 + col * 42 + (row % 2) * 21, y: 290 - row * 21, dx: (rnd(n) - .5) * 1100, dy: -300 - rnd(n + 7) * 500, spin: (rnd(n + 3) - .5) * 720 });
-}
-const steps = [['Bare frame', "Every good roof starts with what's underneath."], ['New decking', 'Rotten boards come out. Solid ones go in.'], ['Underlayment', 'The layer you never see keeps the water out.'], ['Shingles', 'Row by row, nailed to spec.'], ['Ridge cap', 'Sealed at the top, where leaks love to start.'], ['Done. Dry.', 'And look at that, the sun came out.']];
-const build = document.querySelector('.build');
-let p = 0, shown = -1;
-function frame() {
-  const r = build.getBoundingClientRect();
-  p += (clamp(-r.top / Math.max(1, r.height - innerHeight)) - p) * .14;
-  const q = reduce ? 1 : p;
-  const part = (a, b) => clamp((q - a) / (b - a));
-  const d = part(.08, .2), u = part(.2, .32), rg = part(.74, .84), sun = part(.84, .96);
-  $('deck').style.opacity = d; $('deck').setAttribute('transform', `translate(0 ${(1 - d) * -260})`);
-  $('under').setAttribute('transform', `translate(${(1 - u) * -720} 0)`);
-  shingles.forEach((s, i) => {
-    const t = part(.32 + i / shingles.length * .36, .39 + i / shingles.length * .36), k = (1 - t) ** 3;
-    s.el.style.opacity = t ? 1 : 0;
-    s.el.setAttribute('transform', `translate(${s.x + s.dx * k} ${s.y + s.dy * k}) rotate(${s.spin * k})`);
-  });
-  $('ridge').style.strokeDasharray = 1; $('ridge').style.strokeDashoffset = 1 - rg; $('ridge').style.opacity = rg ? 1 : 0;
-  $('day').style.opacity = sun;
-  $('sun').style.transform = `translateY(${(1 - sun) * 200 - sun * (innerHeight * .45)}px)`;
-  $('windows').style.opacity = 1 - sun * .5;
-  $('bar').style.transform = `scaleX(${q})`;
-  const step = q < .08 ? 0 : q < .2 ? 1 : q < .32 ? 2 : q < .74 ? 3 : q < .86 ? 4 : 5;
-  if (step !== shown) {
-    shown = step;
-    [$('title').textContent, $('line').textContent] = steps[step];
-    if (!reduce) $('title').animate([{ transform: 'translateX(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'ease-out' });
-  }
-  requestAnimationFrame(frame);
-}
-frame();
+// pen-drawn line art, one stroke after another
+[...$('lines').children].forEach((p, i) => {
+  p.setAttribute('pathLength', 1);
+  p.classList.add('drawn');
+  p.style.animationDelay = (i * 0.12) + 's';
+});
 
-// before / after drawing
-function roof(svg, good) {
-  add(svg, 'rect', { width: 800, height: 400, fill: good ? '#8fd0ff' : '#66707d' });
-  for (let row = 0; row < 12; row++) for (let col = 0; col < 21; col++) {
-    const i = row * 21 + col, gone = !good && rnd(i) > .9;
-    add(svg, 'rect', { x: col * 42 - (row % 2) * 21 - 10, y: 90 + row * 26, width: 40, height: 28, rx: 3,
-      fill: gone ? '#2a1d14' : good ? ['#8e2f25', '#a63a2c', '#7a271f'][i % 3] : ['#6d625c', '#5c534d', '#77706a'][i % 3],
-      transform: !good && rnd(i + 5) > .8 ? `rotate(${(rnd(i) - .5) * 30} ${col * 42} ${90 + row * 26})` : '' });
-  }
-  if (!good) for (let i = 0; i < 60; i++) add(svg, 'circle', { cx: rnd(i) * 800, cy: 110 + rnd(i + 1) * 280, r: 6 + rnd(i + 2) * 18, fill: '#4c7a2a', opacity: .8 });
-  add(svg, 'rect', { y: 78, width: 800, height: 20, fill: good ? '#ffc400' : '#4a443f' });
-}
-roof($('before'), false); roof($('after'), true);
-$('slide').addEventListener('input', e => { $('after').style.clipPath = `inset(0 0 0 ${e.target.value}%)`; $('handle').style.left = e.target.value + '%'; });
+// drafting crosshair with a coordinate readout
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  $('xv').style.left = e.clientX + 'px';
+  $('xhz').style.top = e.clientY + 'px';
+  $('xl').style.transform = `translate(${e.clientX + 12}px, ${e.clientY + 12}px)`;
+  $('xl').textContent = `X ${(e.clientX / 24).toFixed(1)}′  Y ${((e.clientY + scrollY) / 24).toFixed(1)}′`;
+});
 
-// storm
-const c = $('rain'), x = c.getContext('2d');
-let W, H, next = 1500;
-const size = () => { W = c.width = c.clientWidth; H = c.height = c.clientHeight; };
+/* ---------- weather that actually runs off the roof ---------- */
+const captions = {
+  rain: 'Rain hits the roof, runs down the slope and drops off the eaves into the gutter. Not through your ceiling.',
+  snow: 'Snow piles up on the roof, so it is built to carry 40 lb of snow per square foot.',
+  wind: 'Shingles rated for 130 mph winds. The leaves blow past; the roof stays put.',
+  sun: 'Light-colored granules reflect the sun, so the attic stays cooler in August.',
+};
+const SEGS = [[72, 272, 300, 100], [300, 100, 528, 272]];
+const c = $('sky'), x = c.getContext('2d');
+const roofY = (s, px) => s[1] + (px - s[0]) * (s[3] - s[1]) / (s[2] - s[0]);
+let mode = 'rain', parts = [], snowDepth = 0, k = 1;
+function size() {
+  const r = c.getBoundingClientRect(), d = devicePixelRatio || 1;
+  c.width = r.width * d; c.height = r.height * d; k = c.width / 600;
+}
 size(); addEventListener('resize', size);
-const drops = [...Array(350)].map((_, i) => ({ x: rnd(i), y: rnd(i + 9), v: 12 + rnd(i + 4) * 14 }));
-if (!reduce) (function storm(t) {
-  requestAnimationFrame(storm);
-  if (scrollY > H) return;
-  x.clearRect(0, 0, W, H);
-  x.strokeStyle = '#a9c4ff66'; x.lineWidth = 1.4; x.beginPath();
-  for (const d of drops) {
-    d.y += d.v / H; if (d.y > 1) { d.y = -.05; d.x = Math.random(); }
-    const px = (d.x * W * 1.2 - d.y * H * .18), py = d.y * H;
-    x.moveTo(px, py); x.lineTo(px - d.v * .35, py + d.v * 1.9);
+function spawn(p, top) {
+  p.mode = 'fall';
+  if (mode === 'wind') { p.x = -20 - Math.random() * 600; p.y = 40 + Math.random() * 380; p.vx = 5 + Math.random() * 5; p.vy = 0; p.r = Math.random() * 6; }
+  else { p.x = -40 + Math.random() * 680; p.y = top ? Math.random() * 430 : -10 - Math.random() * 300; p.vx = mode === 'rain' ? 1.6 : 0; p.vy = mode === 'rain' ? 8 + Math.random() * 5 : .7 + Math.random() * .8; p.r = 1.5 + Math.random() * 2.5; }
+  if (top && mode !== 'wind') for (const s of SEGS) if (p.x >= s[0] && p.x <= s[2]) p.y = Math.random() * (roofY(s, p.x) - 5);
+  p.ph = Math.random() * 7;
+  return p;
+}
+function setMode(m) {
+  mode = m;
+  const n = { rain: 220, snow: 160, wind: 26, sun: 0 }[m];
+  parts = [...Array(n)].map(() => spawn({}, true));
+  $('caption').textContent = captions[m];
+  document.querySelectorAll('.weather button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === m));
+}
+document.querySelectorAll('.weather button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.w)));
+setMode('rain');
+function step(p) {
+  if (p.mode === 'slide') {
+    const s = SEGS[p.seg], dir = p.seg === 0 ? -1 : 1;
+    p.x += dir * (mode === 'rain' ? 4.2 : .5);
+    if ((dir < 0 && p.x < s[0]) || (dir > 0 && p.x > s[2])) { p.mode = 'fall'; p.vx = dir * 1.4; p.vy = 1; }
+    else p.y = roofY(s, p.x) - 2;
+    return;
   }
-  x.stroke();
-  // one soft bolt every few seconds, never a rapid strobe
-  if (t > next) {
-    next = t + 4000 + Math.random() * 3000;
-    $('flash').animate([{ opacity: 0 }, { opacity: .35, offset: .2 }, { opacity: 0 }], { duration: 700 });
+  const oy = p.y;
+  if (mode === 'snow') p.x += Math.sin(p.y / 30 + p.ph) * .6;
+  if (mode === 'wind') { p.x += p.vx; p.y += Math.sin(p.x / 40 + p.ph) * 1.6; p.r += .1; if (p.x > 640) spawn(p); return; }
+  p.x += p.vx; p.y += p.vy; if (p.mode === 'fall' && p.vy < 8 && mode === 'rain') p.vy += .5;
+  for (let i = 0; i < 2; i++) {
+    const s = SEGS[i];
+    if (p.x > s[0] && p.x < s[2]) {
+      const ry = roofY(s, p.x);
+      // +4: the roof line shifts under a drop that falls at a slant
+      if (oy <= ry + 4 && p.y >= ry) { p.mode = 'slide'; p.seg = i; p.y = ry; if (mode === 'snow') snowDepth = Math.min(9, snowDepth + .02); }
+    }
   }
-})(0);
+  if (p.y > 430) spawn(p);
+}
+function draw(t) {
+  x.setTransform(k, 0, 0, k, 0, 0);
+  x.clearRect(0, 0, 600, 480);
+  if (mode !== 'snow') snowDepth = Math.max(0, snowDepth - .05);
+  if (snowDepth > .2) {
+    x.strokeStyle = '#fff'; x.lineWidth = snowDepth; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(74, 270 - snowDepth / 2); x.lineTo(300, 98 - snowDepth / 2); x.lineTo(526, 270 - snowDepth / 2); x.stroke();
+    x.strokeStyle = '#1b2f6b55'; x.lineWidth = 1; x.stroke();
+  }
+  x.lineCap = 'round';
+  for (const p of parts) {
+    step(p);
+    if (mode === 'rain') {
+      x.strokeStyle = '#1b2f6b'; x.lineWidth = 1.3; x.beginPath();
+      if (p.mode === 'slide') { x.arc(p.x, p.y, 1.6, 0, 7); x.fillStyle = '#2f6bd8'; x.fill(); }
+      else { x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * 1.6, p.y - p.vy * 1.6); x.stroke(); }
+    } else if (mode === 'snow') {
+      x.fillStyle = '#fff'; x.strokeStyle = '#1b2f6b'; x.lineWidth = 1;
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); x.stroke();
+    } else if (mode === 'wind') {
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r);
+      x.fillStyle = p.ph > 3.5 ? '#ff5b14' : '#c98b4a'; x.strokeStyle = '#1b2f6b'; x.lineWidth = 1;
+      x.beginPath(); x.ellipse(0, 0, 9, 4, 0, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-9, 0); x.lineTo(9, 0); x.stroke();
+      x.restore();
+    }
+  }
+  if (mode === 'wind') {
+    x.strokeStyle = '#1b2f6b66'; x.lineWidth = 1.2;
+    for (let i = 0; i < 6; i++) { const y = 70 + i * 62, o = (t / 6 + i * 140) % 760 - 120; x.beginPath(); x.moveTo(o, y); x.bezierCurveTo(o + 40, y - 14, o + 80, y + 14, o + 120, y); x.stroke(); }
+  }
+  if (mode === 'sun') {
+    x.strokeStyle = '#ff5b14'; x.lineWidth = 2;
+    x.beginPath(); x.arc(110, 80, 28, 0, 7); x.stroke();
+    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + t / 2500; x.beginPath(); x.moveTo(110 + Math.cos(a) * 38, 80 + Math.sin(a) * 38); x.lineTo(110 + Math.cos(a) * 52, 80 + Math.sin(a) * 52); x.stroke(); }
+    x.strokeStyle = '#ff5b1488'; x.lineWidth = 1.4;
+    for (let i = 0; i < 5; i++) { const bx = 170 + i * 65, rise = (t / 25 + i * 30) % 60; x.beginPath(); for (let y = 0; y < 34; y += 2) x.lineTo(bx + Math.sin((y + t / 90) / 5) * 4, 140 - rise - y + i * 18); x.stroke(); }
+  }
+}
+let heroOn = true;
+new IntersectionObserver(e => heroOn = e[0].isIntersecting).observe(c);
+if (reduce) { for (let i = 0; i < 40; i++) parts.forEach(step); draw(0); }
+else (function loop(t) { requestAnimationFrame(loop); if (heroOn) draw(t); })(0);
+
+/* ---------- counters ---------- */
+const counter = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  counter.unobserve(e.target);
+  const end = +e.target.dataset.count, t0 = performance.now();
+  (function tick(now) {
+    const f = reduce ? 1 : clamp((now - t0) / 1400);
+    e.target.textContent = Math.round(end * (1 - (1 - f) ** 3)).toLocaleString();
+    if (f < 1) requestAnimationFrame(tick);
+  })(t0);
+}), { threshold: .6 });
+document.querySelectorAll('[data-count]').forEach(el => counter.observe(el));
+
+/* ---------- exploded roof section ---------- */
+const shingle = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24'%3E%3Crect width='40' height='24' fill='%23474c57'/%3E%3Crect y='12' width='40' height='12' fill='%233c4049'/%3E%3Cpath d='M0 12h40M0 24h40M20 0v12M0 12v12M40 12v12' stroke='%231b2f6b' stroke-width='1.5'/%3E%3C/svg%3E\")";
+const LAYERS = [
+  ['Rafters', '2×6 FIR @ 24″ O.C.', 'The skeleton. We check every one for rot and sag before anything goes on top.', 'repeating-linear-gradient(90deg,#c98b4a 0 16px,transparent 16px 64px)'],
+  ['Decking', '5/8″ PLYWOOD SHEATHING', 'Solid boards to nail into. Soft spots get cut out and replaced, not covered up.', 'linear-gradient(#9c7140 1.5px,transparent 1.5px) 0 0/50% 25%,linear-gradient(90deg,#9c7140 1.5px,transparent 1.5px) 0 0/50% 25%,#dbb47e'],
+  ['Ice & water shield', 'SELF-SEALING MEMBRANE, EAVES + VALLEYS', 'A sticky rubber layer where ice dams form, so meltwater can\'t back up under the shingles.', 'linear-gradient(to top,#2b2d33 0 34%,transparent 34%),repeating-linear-gradient(135deg,#ffffff00 0 14px,#1b2f6b14 14px 16px)'],
+  ['Underlayment', 'SYNTHETIC, LAPPED 4″', 'A second waterproof skin over everything. If a shingle ever lifts, this still holds.', 'repeating-linear-gradient(0deg,#ebe8e1 0 22px,#1b2f6b40 22px 24px)'],
+  ['Shingles', 'ARCHITECTURAL, 130 MPH RATED', 'The part you see. Six nails each, staggered so no seam ever lines up.', shingle + ' 0 0/40px 24px'],
+  ['Ridge vent', 'CONTINUOUS, FULL LENGTH', 'Lets hot, wet air out of the attic at the top, so the roof doesn\'t cook from below.', 'linear-gradient(90deg,transparent 45%,#1f2228 45% 55%,transparent 55%)'],
+];
+const iso = $('iso');
+const layers = LAYERS.map(([name, spec, , bg], i) => {
+  const d = document.createElement('div');
+  d.className = 'layer';
+  d.style.background = bg;
+  d.innerHTML = `<span class="tag">0${i + 1} ${name.replace(' shield', '').replace('&', '&amp;').toUpperCase().replace('&AMP;', '&amp;')}</span>`;
+  iso.appendChild(d);
+  return d;
+});
+const anat = $('anatomy');
+let ap = 0, shownA = -2;
+function anatomy() {
+  const r = anat.getBoundingClientRect();
+  ap += (clamp(-r.top / Math.max(1, r.height - innerHeight)) - ap) * (reduce ? 1 : .12);
+  const q = reduce ? .19 : ap; // still version: exploded, every layer visible
+  const ex = clamp(q / .18), s = iso.offsetWidth;
+  const active = q < .2 ? -1 : Math.min(5, Math.floor(clamp((q - .2) / .72) * 6));
+  const rz = -40 + q * 34;
+  iso.style.setProperty('--rz', rz + 'deg');
+  layers.forEach((l, i) => {
+    const lift = i === active ? s * .08 : 0;
+    l.style.transform = `translateZ(${i * (3 + ex * s * .15) + lift}px)`;
+    l.classList.toggle('on', i === active);
+    l.classList.toggle('dim', active >= 0 && i > active);
+    l.querySelector('.tag').style.transform = `rotateZ(${-rz}deg) rotateX(-58deg)`;
+    l.querySelector('.tag').style.opacity = ex;
+  });
+  if (active !== shownA) {
+    shownA = active;
+    const L = LAYERS[active];
+    $('anum').textContent = active < 0 ? '06' : '0' + (active + 1);
+    $('aname').textContent = active < 0 ? 'Six layers between you and the rain.' : L[0];
+    $('adesc').textContent = active < 0 ? "Scroll, and we'll take a roof apart for you, one layer at a time." : L[2];
+    $('aspec').textContent = active < 0 ? 'SCROLL ↓' : L[1];
+    if (!reduce) $('anum').animate([{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+  }
+  requestAnimationFrame(anatomy);
+}
+anatomy();
+
+/* ---------- material picker on a 3D roof ---------- */
+const MATS = [
+  ['Asphalt', 30, '25–30 years', 'The everyday hero. The best value per year of any roof we build.', shingle + ' 0 0/40px 24px'],
+  ['Metal', 70, '40–70 years', 'Standing-seam steel. Snow slides right off, and it laughs at wind.', 'repeating-linear-gradient(90deg,#5d7380 0 26px,#9db4bf 26px 29px,#5d7380 29px 32px)'],
+  ['Cedar shake', 35, '25–35 years', 'Hand-split cedar that turns silver as it weathers. Looks better every year.', 'repeating-linear-gradient(0deg,transparent 0 18px,#5c3a1e 18px 20px),repeating-linear-gradient(90deg,#b5773f 0 22px,#9c6431 22px 24px,#c88a50 24px 41px,#8d5a2c 41px 43px)'],
+  ['Slate', 100, '75–100+ years', 'Real stone. Heavy, quiet, and likely to outlast the house.', 'repeating-linear-gradient(0deg,transparent 0 16px,#1b2f6b 16px 17.5px),repeating-linear-gradient(90deg,#3d4a5c 0 30px,#4b5a6e 30px 31.5px,#364254 31.5px 60px)'],
+];
+const tent = $('tent');
+MATS.forEach(([name, , yrs, , bg], i) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<i></i>${name}`;
+  b.firstChild.style.background = bg;
+  b.addEventListener('click', () => pick(i));
+  $('picks').appendChild(b);
+});
+function pick(i) {
+  const [, life, yrs, note, bg] = MATS[i];
+  tent.style.setProperty('--tex', bg);
+  $('years').textContent = yrs;
+  $('lifebar').style.width = life + '%';
+  $('mnote').textContent = note;
+  [...$('picks').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  if (!reduce) tent.animate([{ scale: '1' }, { scale: '1.06' }, { scale: '1' }], { duration: 400 });
+}
+pick(0);
+let ry = -30, vel = reduce ? 0 : .25, dragging = false, lastX = 0;
+const stage = $('tentstage'), small = matchMedia('(max-width:820px)');
+stage.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => { if (!dragging) return; vel = (e.clientX - lastX) * .4; ry += vel; lastX = e.clientX; });
+stage.addEventListener('pointerup', () => dragging = false);
+(function spin() {
+  if (!dragging) { ry += vel; vel += ((reduce ? 0 : .25) - vel) * .03; }
+  tent.style.transform = `${small.matches ? 'scale(.72) ' : ''}rotateX(-24deg) rotateY(${ry}deg)`;
+  requestAnimationFrame(spin);
+})();
 </script>
 </body>
 </html>
