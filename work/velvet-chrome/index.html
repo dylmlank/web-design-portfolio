@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Chrome — example site</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,800;1,6..96,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#16081f;--a:#ff4fd8;--b:#8a7dff;--c:#ffd9a0;--ink:#fff5fb}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow-x:clip;transition:background .6s}
+h1,h2,.serif{font-family:"Bodoni Moda",serif;line-height:.9}
+.chrome{background:linear-gradient(100deg,#fff 0%,var(--a) 20%,#fff 38%,var(--b) 55%,#fff 72%,var(--c) 88%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding:0 .08em}
+@keyframes shine{to{background-position:250% 0}}
+.note{position:fixed;left:10px;bottom:10px;z-index:30;font-size:11px;background:#000c;color:#fff;border:1px solid #fff3;border-radius:99px;padding:5px 11px}
+.hero{height:100svh;min-height:560px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;pointer-events:none}
+h1{font-size:clamp(4rem,19vw,17rem);font-weight:800;filter:drop-shadow(0 8px 30px #000b)}
+h1 i{display:block;font-weight:500}
+.hero p{letter-spacing:.5em;text-transform:uppercase;font-size:12px;margin-top:18px;text-shadow:0 2px 8px #000}
+.lab{position:absolute;bottom:56px;left:0;right:0;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:2;font-size:13px}
+.lab button{width:44px;height:44px;border-radius:50%;border:2px solid #fff8;cursor:pointer;transition:transform .25s}
+.lab button:hover{transform:scale(1.25)}
+.lab button[aria-pressed=true]{border:4px solid #fff;transform:scale(1.15)}
+.zoom{height:420vh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.word{grid-area:1/1;font-size:clamp(5rem,24vw,22rem);font-weight:800;will-change:transform,opacity;text-align:center}
+.ring{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:conic-gradient(var(--a),var(--c),var(--b),var(--a));filter:blur(60px);opacity:.45;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.stack{padding:120px 5vw 40px}
+h2{font-size:clamp(2.6rem,9vw,7rem);text-align:center;margin-bottom:60px}
+.card{position:sticky;top:12vh;min-height:62vh;max-width:1000px;margin:0 auto 12vh;border-radius:40px;padding:6vw;display:flex;flex-direction:column;justify-content:space-between;color:#1c0a26;box-shadow:0 -20px 60px #0007;transform-origin:top}
+.card .serif{font-size:clamp(3rem,10vw,8rem);font-style:italic;font-weight:500}
+.card p{font-size:1.15rem;max-width:480px}.card b{font-size:1.6rem}
+.tape{overflow:hidden;white-space:nowrap;border-block:1px solid #fff4;padding:18px 0}
+.tape div{display:inline-block;font:italic 500 clamp(2rem,6vw,4.5rem) "Bodoni Moda";animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.end{min-height:90svh;display:grid;place-content:center;text-align:center;padding:60px 20px;gap:30px}
+.cta{justify-self:center;padding:20px 46px;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-decoration:none;font-weight:600;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:scale(1.08);box-shadow:0 0 50px var(--a)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.zoom{height:auto}.stick{position:static;height:auto;display:block;padding:60px 0}.card{position:static}}
+</style>
+</head>
+<body>
+<div class="note">Example site · fictional business · built by Dylan Lankford</div>
+<header class="hero">
+  <canvas id="hair" aria-hidden="true"></canvas>
+  <div class="in">
+    <h1><span class="chrome">Velvet</span><i class="chrome">Chrome</i></h1>
+    <p>Hair studio · Color lab</p>
+  </div>
+  <div class="lab" role="group" aria-label="Try a color">
+    <span>Try a color →</span>
+    <button aria-label="Orchid" aria-pressed="true" data-c="#ff4fd8,#8a7dff,#ffd9a0,#16081f" style="background:#ff4fd8"></button>
+    <button aria-label="Copper" aria-pressed="false" data-c="#ff7a2f,#d6336c,#ffd27a,#1f0b06" style="background:#ff7a2f"></button>
+    <button aria-label="Ocean" aria-pressed="false" data-c="#2ee6d6,#3d7bff,#d5fff4,#04131f" style="background:#2ee6d6"></button>
+    <button aria-label="Lime" aria-pressed="false" data-c="#c6ff3d,#20c997,#fff6a8,#0b1606" style="background:#c6ff3d"></button>
+  </div>
+</header>
+<section class="zoom">
+  <div class="stick">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="serif word chrome">Cut.</div>
+    <div class="serif word chrome">Color.</div>
+    <div class="serif word chrome">Shine.</div>
+  </div>
+</section>
+<section class="stack">
+  <h2 class="chrome">The menu</h2>
+  <article class="card" style="background:var(--c)"><div class="serif">The Cut</div><p>Consultation, wash, precision cut and finish. Built around how your hair actually falls.</p><b>from $65</b></article>
+  <article class="card" style="background:var(--a)"><div class="serif">The Color</div><p>Gloss, balayage or full vivid. We mix it in front of you.</p><b>from $120</b></article>
+  <article class="card" style="background:var(--b)"><div class="serif">The Glow</div><p>Bond repair and a blowout that moves like liquid.</p><b>from $45</b></article>
+</section>
+<div class="tape" aria-hidden="true"><div id="tape">Walk in dull · walk out chrome ✦ </div></div>
+<section class="end">
+  <h2 class="chrome">Your chair<br>is waiting.</h2>
+  <p>Tue – Sat · 12 Example Avenue · (425) 555-0163</p>
+  <a class="cta" href="#">Back to the top ↑</a>
+</section>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const $ = id => document.getElementById(id);
+$('tape').textContent = $('tape').textContent.repeat(8);
+
+let colors = ['#ff4fd8', '#8a7dff', '#ffd9a0'];
+document.querySelectorAll('.lab button').forEach(b => b.addEventListener('click', () => {
+  const [a, v, c, bg] = b.dataset.c.split(',');
+  colors = [a, v, c];
+  const s = document.documentElement.style;
+  s.setProperty('--a', a); s.setProperty('--b', v); s.setProperty('--c', c); s.setProperty('--bg', bg);
+  document.querySelectorAll('.lab button').forEach(o => o.setAttribute('aria-pressed', o === b));
+  if (reduce) draw(0);
+}));
+
+// long flowing strands that part around the pointer
+const c = $('hair'), x = c.getContext('2d');
+let W, H, mx = -999, my = -999;
+const size = () => { W = c.width = c.clientWidth; H = c.height = c.clientHeight; if (reduce) draw(0); };
+addEventListener('resize', size);
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY + scrollY; });
+function draw(t) {
+  x.clearRect(0, 0, W, H);
+  x.lineCap = 'round';
+  const n = Math.round(W / 9);
+  for (let i = 0; i < n; i++) {
+    const base = i / n * W * 1.2 - W * .1;
+    x.strokeStyle = colors[i % 3]; x.globalAlpha = .25 + (i % 5) * .1; x.lineWidth = 1 + (i % 4);
+    x.beginPath();
+    for (let y = -20; y <= H + 20; y += 24) {
+      let px = base + Math.sin(y / 170 + t / 1100 + i * .09) * (20 + y / H * 90) + Math.sin(y / 60 + i) * 5;
+      const dx = px - mx, dy = y - my, d = Math.hypot(dx, dy);
+      if (d < 170) px += Math.sign(dx) * (170 - d) * .7;
+      y < 0 ? x.moveTo(px, y) : x.lineTo(px, y);
+    }
+    x.stroke();
+  }
+  x.globalAlpha = 1;
+}
+size();
+
+const zoom = document.querySelector('.zoom'), words = [...document.querySelectorAll('.word')], cards = [...document.querySelectorAll('.card')];
+let p = 0;
+if (!reduce) (function frame(t) {
+  requestAnimationFrame(frame);
+  if (scrollY < H) draw(t || 0);
+  const r = zoom.getBoundingClientRect();
+  p += (clamp(-r.top / Math.max(1, r.height - innerHeight)) - p) * .14;
+  words.forEach((w, i) => {
+    // each word grows from far away, holds, then flies past the camera
+    const k = p * 3 - i, last = i === words.length - 1;
+    const scale = k < .6 ? .2 + clamp(k / .6) * .8 : 1 + (last ? 0 : (k - .6) ** 2 * 22);
+    w.style.transform = `scale(${scale}) rotate(${(1 - clamp(k / .6)) * -12}deg)`;
+    w.style.opacity = clamp(k * 4) * (last ? 1 : clamp((1 - k) * 3.5));
+  });
+  cards.forEach((card, i) => {
+    const next = cards[i + 1];
+    const cover = next ? clamp(1 - (next.getBoundingClientRect().top - innerHeight * .12) / (innerHeight * .65)) : 0;
+    card.style.transform = `scale(${1 - cover * .1}) rotate(${cover * (i % 2 ? 3 : -3)}deg)`;
+  });
+})();
+</script>
+</body>
+</html>

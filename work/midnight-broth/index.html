@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Broth — example site</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0b0507;--red:#ff2e4d;--cyan:#38f5d8;--cream:#fff0d6;--gold:#ffb13d}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--ink);color:var(--cream);font-family:"Space Grotesk",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:.95}
+.note{position:fixed;left:10px;bottom:10px;z-index:20;font-size:11px;background:#000c;border:1px solid #fff3;border-radius:99px;padding:5px 11px}
+.hero{height:100svh;min-height:560px;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#ff2e4d14 0 6deg,transparent 6deg 14deg);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;z-index:2;padding:0 16px}
+h1{font-size:clamp(2.4rem,12.5vw,11rem);color:var(--cream)}
+h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--red);text-shadow:0 0 18px var(--red),0 0 60px var(--red);animation:flicker 4s infinite}
+@keyframes flicker{0%,18%,22%,62%,100%{opacity:1}20%{opacity:.25}64%{opacity:.5}}
+.jp{letter-spacing:.6em;color:var(--cyan);font-size:clamp(.8rem,2vw,1.2rem);margin-bottom:14px}
+.cta{display:inline-block;margin-top:26px;padding:15px 34px;border:2px solid var(--cyan);border-radius:99px;color:var(--cyan);text-decoration:none;font-weight:600;box-shadow:0 0 22px #38f5d866,inset 0 0 22px #38f5d833;transition:.25s}
+.cta:hover{background:var(--cyan);color:var(--ink);transform:scale(1.06) rotate(-2deg)}
+.tape{background:var(--red);color:var(--ink);white-space:nowrap;overflow:hidden;transform:rotate(-3deg) scale(1.04);padding:12px 0;position:relative;z-index:3}
+.tape.b{background:var(--cyan);transform:rotate(2deg) scale(1.04);margin-top:-14px}
+.tape div{display:inline-block;font-family:"Dela Gothic One";font-size:clamp(1.2rem,3vw,2.2rem);animation:slide 18s linear infinite}
+.tape.b div{animation-direction:reverse}
+@keyframes slide{to{transform:translateX(-50%)}}
+.build{height:520vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stick .big{position:absolute;top:8vh;font-size:clamp(2.4rem,9vw,7rem);text-align:center;width:100%;color:var(--gold)}
+.build .stick p{position:absolute;bottom:9vh;text-align:center;padding:0 24px;font-size:clamp(1rem,2.2vw,1.35rem);max-width:640px}
+#bowl{width:min(92vw,640px);height:auto;margin-top:8vh}
+.ing{opacity:0}
+.count{position:absolute;right:4vw;bottom:3vh;font-family:"Dela Gothic One";color:var(--red)}
+.menu{height:420vh}
+.menu .stick{align-items:flex-start}
+.menu h2{font-size:clamp(2.4rem,8vw,6rem);padding:0 6vw 4vh}
+#rail{display:flex;gap:4vw;padding:0 6vw;will-change:transform}
+.card{flex:0 0 min(78vw,400px);height:min(58vh,480px);border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;color:var(--ink);transition:transform .3s}
+.card:hover{transform:rotate(-3deg) scale(1.04)}
+.card i{position:absolute;top:-40px;right:-30px;font-style:normal;font-size:230px;animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(28px) rotate(18deg)}}
+.card h3{font-size:2.2rem;line-height:1.25;margin-bottom:6px}.card b{font-size:1.5rem;margin-top:10px}
+.visit{min-height:100svh;display:grid;place-content:center;text-align:center;padding:60px 20px}
+.sign{display:inline-block;justify-self:center;border:4px solid var(--red);border-radius:24px;padding:14px 40px;font-size:clamp(2rem,7vw,5rem);color:var(--red);text-shadow:0 0 24px var(--red);box-shadow:0 0 40px #ff2e4d88,inset 0 0 40px #ff2e4d55;animation:flicker 3s infinite}
+.visit h2{font-size:clamp(2rem,6vw,4.5rem);margin:36px 0 18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.build,.menu{height:auto}.stick{position:static;height:auto;min-height:100svh;padding:40px 0}#rail{flex-wrap:wrap;justify-content:center}.ing{opacity:1}}
+</style>
+</head>
+<body>
+<div class="note">Example site · fictional business · built by Dylan Lankford</div>
+<header class="hero">
+  <canvas id="steam" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="jp">深夜ラーメン · OPEN LATE</div>
+    <h1>MIDNIGHT<span>BROTH</span></h1>
+    <a class="cta" href="#build">Build a bowl ↓</a>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"><div id="t1">18-HOUR BROTH ★ HAND-PULLED NOODLES ★ OPEN TILL 2AM ★ </div></div>
+<div class="tape b" aria-hidden="true"><div id="t2">ラーメン ★ SLURP LOUDLY ★ CHILI OIL ON EVERYTHING ★ </div></div>
+
+<section class="build" id="build">
+  <div class="stick">
+    <div class="big" id="title">THE BOWL</div>
+    <svg id="bowl" viewBox="0 0 600 460" role="img" aria-label="A ramen bowl filling up with ingredients">
+      <ellipse cx="300" cy="190" rx="255" ry="80" fill="#1b0c0f" stroke="#ff2e4d" stroke-width="6"/>
+      <clipPath id="in"><ellipse cx="300" cy="192" rx="243" ry="71"/></clipPath>
+      <g clip-path="url(#in)"><ellipse id="soup" cx="300" cy="300" rx="243" ry="71" fill="#d97a1f"/></g>
+      <g id="noodles" fill="none" stroke="#ffe3a0" stroke-width="7" stroke-linecap="round"></g>
+      <g class="ing" id="pork"><g transform="translate(195 178)"><ellipse rx="66" ry="34" fill="#b5524a"/><path d="M-45 0q22-30 45 0t45 0" stroke="#f3c6b0" stroke-width="9" fill="none"/></g><g transform="translate(232 214)"><ellipse rx="62" ry="30" fill="#c4665a"/><path d="M-40 0q20-24 40 0t40 0" stroke="#f8d5c2" stroke-width="8" fill="none"/></g></g>
+      <g class="ing" id="egg"><g transform="translate(400 195) rotate(-15)"><ellipse rx="55" ry="38" fill="#fff6e6"/><ellipse rx="27" ry="21" fill="#ffa21f"/><ellipse cx="-7" cy="-7" rx="8" ry="5" fill="#ffd27a"/></g></g>
+      <g class="ing" id="nori"><path d="M352 68l78 14-16 112-78-14z" fill="#143d2c" stroke="#2f7a55" stroke-width="3"/></g>
+      <g id="scallions"></g>
+      <path d="M45 190c10 150 120 225 255 225s245-75 255-225c-30 55-135 82-255 82S75 245 45 190z" fill="#c4122f"/>
+      <path d="M70 262q230 90 460 0" stroke="#fff0d6" stroke-width="10" fill="none" stroke-dasharray="2 24" stroke-linecap="round"/>
+      <ellipse cx="300" cy="420" rx="110" ry="18" fill="#7d0b1f"/>
+    </svg>
+    <p id="line">Scroll. We'll make it in front of you.</p>
+    <div class="count" id="count">0 / 5</div>
+  </div>
+</section>
+
+<section class="menu">
+  <div class="stick">
+    <h2>THE MENU</h2>
+    <div id="rail">
+      <article class="card" style="background:#ffb13d"><i aria-hidden="true">🍜</i><h3>Midnight Tonkotsu</h3><p>18-hour pork broth, chashu, jammy egg.</p><b>$16</b></article>
+      <article class="card" style="background:#ff2e4d"><i aria-hidden="true">🌶️</i><h3>Red Dragon</h3><p>Miso, chili oil, ground pork. It bites back.</p><b>$17</b></article>
+      <article class="card" style="background:#38f5d8"><i aria-hidden="true">🍋</i><h3>Yuzu Shio</h3><p>Clear chicken broth with a citrus snap.</p><b>$15</b></article>
+      <article class="card" style="background:#c9a2ff"><i aria-hidden="true">🍄</i><h3>Forest Floor</h3><p>Mushroom broth, black garlic, all plants.</p><b>$15</b></article>
+      <article class="card" style="background:#fff0d6"><i aria-hidden="true">🥟</i><h3>Gyoza Stack</h3><p>Six, crispy-bottomed, gone in a minute.</p><b>$9</b></article>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="sign big" id="sign">OPEN</div>
+  <h2>PULL UP A STOOL</h2>
+  <p>Daily 5pm – 2am · 100 Example Street · (425) 555-0142</p>
+  <a class="cta" href="#">Back to the top ↑</a>
+</section>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const $ = id => document.getElementById(id);
+for (const id of ['t1', 't2']) $(id).textContent = $(id).textContent.repeat(8);
+const h = new Date().getHours();
+$('sign').textContent = (h >= 17 || h < 2) ? 'OPEN' : 'OPENS 5PM';
+
+const NS = 'http://www.w3.org/2000/svg';
+const add = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const noodles = [...Array(11)].map((_, i) => {
+  const y = 158 + i * 7, x = 100 + (i % 3) * 22;
+  const p = add($('noodles'), 'path', { d: `M${x} ${y}q50 -34 100 0t100 0t100 0t${70 - (i % 3) * 20} 0`, pathLength: 1 });
+  p.style.strokeDasharray = 1;
+  return p;
+});
+const bits = [...Array(34)].map((_, i) => {
+  const x = 150 + (i * 97) % 300, y = 165 + (i * 53) % 60;
+  const g = add($('scallions'), 'g', {});
+  add(g, 'circle', { r: 9, fill: 'none', stroke: i % 5 ? '#5ee86b' : '#ff2e4d', 'stroke-width': 5 });
+  return { g, x, y };
+});
+const lines = [['THE BOWL', "Scroll. We'll make it in front of you."], ['BROTH', 'Eighteen hours on the stove. No shortcuts.'], ['NOODLES', 'Pulled by hand every afternoon.'], ['CHASHU', 'Rolled pork belly, torched to order.'], ['EGG + NORI', 'Marinated overnight. Yolk like jam.'], ['SLURP.', 'Scallions, chili, done. Eat it while it\'s loud.']];
+const drop = (el, t) => { el.style.opacity = clamp(t * 3); el.style.transform = `translateY(${(1 - clamp(t)) ** 2 * -320}px)`; };
+let shown = -1, p = 0, m = 0;
+const through = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const build = document.querySelector('.build'), menu = document.querySelector('.menu'), rail = $('rail');
+function frame() {
+  p += (through(build) - p) * (reduce ? 1 : .14);
+  const q = reduce ? 1 : p;
+  const part = (a, b) => clamp((q - a) / (b - a));
+  $('soup').setAttribute('cy', 300 - part(.02, .2) * 106);
+  noodles.forEach((n, i) => { n.style.strokeDashoffset = 1 - part(.2 + i * .012, .29 + i * .012); n.style.opacity = part(.2 + i * .012, .21 + i * .012); });
+  drop($('pork'), part(.42, .54)); drop($('egg'), part(.56, .66)); drop($('nori'), part(.64, .74));
+  bits.forEach((b, i) => { const t = part(.76 + i * .004, .84 + i * .004); b.g.style.opacity = t ? 1 : 0; b.g.setAttribute('transform', `translate(${b.x} ${b.y - (1 - t) * 420})`); });
+  const step = q < .03 ? 0 : q < .2 ? 1 : q < .42 ? 2 : q < .56 ? 3 : q < .76 ? 4 : 5;
+  if (step !== shown) {
+    shown = step;
+    [$('title').textContent, $('line').textContent] = lines[step];
+    $('count').textContent = step + ' / 5';
+    if (!reduce) $('title').animate([{ transform: 'scale(1.6) rotate(-6deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.5,.4,1)' });
+  }
+  if (!reduce) { m += (through(menu) - m) * .14; rail.style.transform = `translateX(${-m * Math.max(0, rail.scrollWidth - innerWidth)}px)`; }
+  requestAnimationFrame(frame);
+}
+frame();
+
+// steam: soft puffs rising, pushed around by the pointer
+const c = $('steam'), x = c.getContext('2d');
+let W, H, mx = -999;
+const size = () => { W = c.width = c.clientWidth; H = c.height = c.clientHeight; };
+size(); addEventListener('resize', size);
+addEventListener('pointermove', e => mx = e.clientX);
+const puffs = [...Array(60)].map(() => ({ x: Math.random(), y: Math.random(), r: 30 + Math.random() * 90, v: .4 + Math.random(), s: Math.random() * 6 }));
+if (!reduce) (function steam(t) {
+  requestAnimationFrame(steam);
+  if (scrollY > H) return;
+  x.clearRect(0, 0, W, H);
+  for (const f of puffs) {
+    f.y -= f.v / H; if (f.y < -.15) { f.y = 1.15; f.x = Math.random(); }
+    let px = f.x * W + Math.sin(t / 900 + f.s) * 40;
+    const py = f.y * H;
+    if (Math.abs(px - mx) < 160) px += (px - mx) * .5;
+    const g = x.createRadialGradient(px, py, 0, px, py, f.r);
+    g.addColorStop(0, `rgba(255,240,214,${.09 * clamp(f.y)})`); g.addColorStop(1, 'transparent');
+    x.fillStyle = g; x.fillRect(px - f.r, py - f.r, f.r * 2, f.r * 2);
+  }
+})(0);
+</script>
+</body>
+</html>

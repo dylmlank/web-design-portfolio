@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironcrest Roofing — example site</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--night:#0a1120;--hi:#ffc400;--paper:#f4f1ea}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:#fff;font-family:Archivo,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.92;text-transform:uppercase}
+.note{position:fixed;left:10px;bottom:10px;z-index:30;font-size:11px;background:#000c;border:1px solid #fff3;border-radius:99px;padding:5px 11px}
+.hero{height:100svh;min-height:560px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;background:linear-gradient(#04070e,#152440)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#flash{position:absolute;inset:0;background:#cfe0ff;opacity:0;pointer-events:none}
+.hero>div:not(#flash){position:relative;z-index:2}
+h1{font-size:clamp(3.4rem,14vw,12rem)}
+h1 span{display:block;overflow:hidden}
+h1 b{display:block;font-weight:400;animation:slam .8s cubic-bezier(.16,1.4,.3,1) both}
+h1 span+span b{color:var(--hi);animation-delay:.25s}
+@keyframes slam{from{transform:translateY(110%) skewY(8deg)}}
+.hero p{font-size:clamp(1rem,2.4vw,1.5rem);margin:20px 0 26px;max-width:560px}
+.cta{display:inline-block;background:var(--hi);color:var(--night);padding:17px 30px;font-weight:600;text-decoration:none;text-transform:uppercase;letter-spacing:.05em;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:transform .2s}
+.cta:hover{transform:scale(1.07)}
+.tape{background:repeating-linear-gradient(-45deg,var(--hi) 0 26px,#111 26px 52px);height:30px}
+.build{height:560vh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#sky{position:absolute;inset:0;background:linear-gradient(#111c33,#26395c)}
+#day{position:absolute;inset:0;background:linear-gradient(#59b7ff,#d9f1ff);opacity:0}
+#sun{position:absolute;right:8vw;bottom:0;width:150px;height:150px;border-radius:50%;background:var(--hi);box-shadow:0 0 90px 40px #ffc40088}
+#house{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(98vw,900px);height:auto}
+.hud{position:absolute;left:6vw;top:6vh;right:6vw;z-index:3;text-shadow:0 2px 14px #000a}
+.hud .big{font-size:clamp(2rem,7vw,5.5rem)}
+.hud p{font-size:clamp(1rem,2vw,1.3rem);margin-top:10px;max-width:520px}
+.bar{height:8px;background:#fff3;margin-top:16px;max-width:420px}.bar i{display:block;height:100%;width:100%;background:var(--hi);transform-origin:left;transform:scaleX(0)}
+.compare{background:var(--paper);color:var(--night);padding:100px 6vw}
+h2{font-size:clamp(2.2rem,7vw,5.5rem);margin-bottom:36px}
+.ba{position:relative;aspect-ratio:16/8;max-width:1100px;margin:auto;overflow:hidden;border:8px solid var(--night);touch-action:pan-y}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+#after{clip-path:inset(0 0 0 50%)}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:var(--hi);pointer-events:none}
+.handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--hi);padding:14px 16px;border-radius:99px;white-space:nowrap;font-size:13px}
+.tag{position:absolute;top:12px;padding:6px 14px;background:var(--night);color:#fff;font-weight:600;font-size:13px}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba:focus-within{outline:4px solid var(--hi)}
+.end{padding:120px 6vw;text-align:center}
+.end h2 em{font-style:normal;color:var(--hi)}
+.end p{margin-bottom:30px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.build{height:100svh}}
+</style>
+</head>
+<body>
+<div class="note">Example site · fictional business · built by Dylan Lankford</div>
+<header class="hero">
+  <canvas id="rain" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
+  <div>
+    <h1><span><b>Let it</b></span><span><b>pour.</b></span></h1>
+    <p>Ironcrest builds roofs for Washington winters. Scroll to watch one go up before the storm ends.</p>
+    <a class="cta" href="#build">Watch the build ↓</a>
+  </div>
+</header>
+<div class="tape"></div>
+<section class="build" id="build">
+  <div class="stick">
+    <div id="sky"></div><div id="day"></div><div id="sun"></div>
+    <div class="hud">
+      <div class="big" id="title">Bare frame</div>
+      <p id="line">Every good roof starts with what's underneath.</p>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <svg id="house" viewBox="0 0 900 560" role="img" aria-label="A roof being built on a house layer by layer">
+      <rect x="0" y="530" width="900" height="30" fill="#1f5c3a"/>
+      <rect x="170" y="300" width="560" height="232" fill="#e8ded0"/>
+      <rect x="410" y="400" width="80" height="132" fill="#8a3b2a"/>
+      <g id="windows" fill="#ffd66b"><rect x="225" y="360" width="110" height="85"/><rect x="565" y="360" width="110" height="85"/></g>
+      <g id="frame" stroke="#c08a4e" stroke-width="10" fill="none"><path d="M140 304L450 110L760 304Z"/><path d="M295 207V304M450 110V304M605 207V304M295 207L450 304L605 207"/></g>
+      <path id="deck" d="M140 304L450 110L760 304Z" fill="#b07c45"/>
+      <clipPath id="tri"><path d="M128 308L450 104L772 308Z"/></clipPath>
+      <g clip-path="url(#tri)"><g id="under"><rect x="100" y="90" width="700" height="220" fill="#343a46"/><path d="M100 150H800M100 205H800M100 260H800" stroke="#59616f" stroke-width="3"/></g><g id="shingles"></g></g>
+      <path id="ridge" d="M126 310L450 104L774 310" fill="none" stroke="#ffc400" stroke-width="18" stroke-linejoin="round" pathLength="1"/>
+    </svg>
+  </div>
+</section>
+<section class="compare">
+  <h2>Drag the difference</h2>
+  <div class="ba">
+    <svg id="before" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg id="after" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <span class="tag" style="left:12px">Before</span><span class="tag" style="right:12px">After</span>
+    <div class="handle" id="handle"></div>
+    <input type="range" id="slide" min="0" max="100" value="50" aria-label="Compare the roof before and after">
+  </div>
+</section>
+<div class="tape"></div>
+<section class="end">
+  <h2>Stay <em>dry.</em></h2>
+  <p>Free roof inspections · Serving the Eastside · (425) 555-0177</p>
+  <a class="cta" href="#">Back to the top ↑</a>
+</section>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const add = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const rnd = i => { const v = Math.sin(i * 99.7) * 43758.5; return v - Math.floor(v); };
+
+// shingles, laid bottom row first; each flies in from its own direction
+const shingles = [];
+for (let row = 0; row < 10; row++) for (let col = 0; col < 18; col++) {
+  const n = shingles.length;
+  const el = add($('shingles'), 'path', { d: 'M0 0h42v18q-21 10 -42 0z', fill: ['#8e2f25', '#a63a2c', '#7a271f'][(row + col) % 3], stroke: '#4d1711' });
+  shingles.push({ el, x: 90 + col * 42 + (row % 2) * 21, y: 290 - row * 21, dx: (rnd(n) - .5) * 1100, dy: -300 - rnd(n + 7) * 500, spin: (rnd(n + 3) - .5) * 720 });
+}
+const steps = [['Bare frame', "Every good roof starts with what's underneath."], ['New decking', 'Rotten boards come out. Solid ones go in.'], ['Underlayment', 'The layer you never see keeps the water out.'], ['Shingles', 'Row by row, nailed to spec.'], ['Ridge cap', 'Sealed at the top, where leaks love to start.'], ['Done. Dry.', 'And look at that, the sun came out.']];
+const build = document.querySelector('.build');
+let p = 0, shown = -1;
+function frame() {
+  const r = build.getBoundingClientRect();
+  p += (clamp(-r.top / Math.max(1, r.height - innerHeight)) - p) * .14;
+  const q = reduce ? 1 : p;
+  const part = (a, b) => clamp((q - a) / (b - a));
+  const d = part(.08, .2), u = part(.2, .32), rg = part(.74, .84), sun = part(.84, .96);
+  $('deck').style.opacity = d; $('deck').setAttribute('transform', `translate(0 ${(1 - d) * -260})`);
+  $('under').setAttribute('transform', `translate(${(1 - u) * -720} 0)`);
+  shingles.forEach((s, i) => {
+    const t = part(.32 + i / shingles.length * .36, .39 + i / shingles.length * .36), k = (1 - t) ** 3;
+    s.el.style.opacity = t ? 1 : 0;
+    s.el.setAttribute('transform', `translate(${s.x + s.dx * k} ${s.y + s.dy * k}) rotate(${s.spin * k})`);
+  });
+  $('ridge').style.strokeDasharray = 1; $('ridge').style.strokeDashoffset = 1 - rg; $('ridge').style.opacity = rg ? 1 : 0;
+  $('day').style.opacity = sun;
+  $('sun').style.transform = `translateY(${(1 - sun) * 200 - sun * (innerHeight * .45)}px)`;
+  $('windows').style.opacity = 1 - sun * .5;
+  $('bar').style.transform = `scaleX(${q})`;
+  const step = q < .08 ? 0 : q < .2 ? 1 : q < .32 ? 2 : q < .74 ? 3 : q < .86 ? 4 : 5;
+  if (step !== shown) {
+    shown = step;
+    [$('title').textContent, $('line').textContent] = steps[step];
+    if (!reduce) $('title').animate([{ transform: 'translateX(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'ease-out' });
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+
+// before / after drawing
+function roof(svg, good) {
+  add(svg, 'rect', { width: 800, height: 400, fill: good ? '#8fd0ff' : '#66707d' });
+  for (let row = 0; row < 12; row++) for (let col = 0; col < 21; col++) {
+    const i = row * 21 + col, gone = !good && rnd(i) > .9;
+    add(svg, 'rect', { x: col * 42 - (row % 2) * 21 - 10, y: 90 + row * 26, width: 40, height: 28, rx: 3,
+      fill: gone ? '#2a1d14' : good ? ['#8e2f25', '#a63a2c', '#7a271f'][i % 3] : ['#6d625c', '#5c534d', '#77706a'][i % 3],
+      transform: !good && rnd(i + 5) > .8 ? `rotate(${(rnd(i) - .5) * 30} ${col * 42} ${90 + row * 26})` : '' });
+  }
+  if (!good) for (let i = 0; i < 60; i++) add(svg, 'circle', { cx: rnd(i) * 800, cy: 110 + rnd(i + 1) * 280, r: 6 + rnd(i + 2) * 18, fill: '#4c7a2a', opacity: .8 });
+  add(svg, 'rect', { y: 78, width: 800, height: 20, fill: good ? '#ffc400' : '#4a443f' });
+}
+roof($('before'), false); roof($('after'), true);
+$('slide').addEventListener('input', e => { $('after').style.clipPath = `inset(0 0 0 ${e.target.value}%)`; $('handle').style.left = e.target.value + '%'; });
+
+// storm
+const c = $('rain'), x = c.getContext('2d');
+let W, H, next = 1500;
+const size = () => { W = c.width = c.clientWidth; H = c.height = c.clientHeight; };
+size(); addEventListener('resize', size);
+const drops = [...Array(350)].map((_, i) => ({ x: rnd(i), y: rnd(i + 9), v: 12 + rnd(i + 4) * 14 }));
+if (!reduce) (function storm(t) {
+  requestAnimationFrame(storm);
+  if (scrollY > H) return;
+  x.clearRect(0, 0, W, H);
+  x.strokeStyle = '#a9c4ff66'; x.lineWidth = 1.4; x.beginPath();
+  for (const d of drops) {
+    d.y += d.v / H; if (d.y > 1) { d.y = -.05; d.x = Math.random(); }
+    const px = (d.x * W * 1.2 - d.y * H * .18), py = d.y * H;
+    x.moveTo(px, py); x.lineTo(px - d.v * .35, py + d.v * 1.9);
+  }
+  x.stroke();
+  // one soft bolt every few seconds, never a rapid strobe
+  if (t > next) {
+    next = t + 4000 + Math.random() * 3000;
+    $('flash').animate([{ opacity: 0 }, { opacity: .35, offset: .2 }, { opacity: 0 }], { duration: 700 });
+  }
+})(0);
+</script>
+</body>
+</html>
