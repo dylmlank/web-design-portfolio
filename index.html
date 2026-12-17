@@ -190,6 +190,39 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .service-card h3 { font-size: 1.12rem; font-weight: 700; color: var(--heading); margin-bottom: 0.5rem; }
   .service-card p { color: var(--muted); font-size: 0.94rem; }
 
+  /* ===== Services in action ===== */
+  #in-action { max-width: 1160px; }
+  .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.75rem; align-items: start; }
+  @media (max-width: 520px) { .action-grid { grid-template-columns: 1fr; } }
+  .demo { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.6rem; }
+  .demo-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+  .demo h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--heading); }
+  .demo .demo-note { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b45309; }
+  .demo > p { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.2rem; }
+  .demo-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; margin-bottom: 1rem; }
+  .demo-toggle button, .demo-replay { font: inherit; font-size: 0.85rem; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 0.4rem 1rem; border-radius: 999px; cursor: pointer; }
+  .demo-toggle button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .demo-replay { border: 1px solid var(--border); margin-top: 1rem; }
+  .demo-replay:hover { color: var(--blue); border-color: var(--blue); }
+  .audit-card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+  .audit-name { font-weight: 700; color: var(--heading); }
+  .audit-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; }
+  .audit-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--border); font-size: 0.92rem; }
+  .audit-row span:first-child { color: var(--muted); }
+  .audit-row span:last-child { font-weight: 600; text-align: right; }
+  .audit-card[data-state="before"] .audit-row span:last-child { color: #b91c1c; }
+  .audit-card[data-state="after"] .audit-row span:last-child { color: var(--green); }
+  .audit-score { margin-top: 0.8rem; font-size: 0.85rem; color: var(--muted); }
+  .chat { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: 1rem; min-height: 330px; display: flex; flex-direction: column; gap: 0.6rem; }
+  .chat > div { max-width: 86%; font-size: 0.9rem; padding: 0.55rem 0.8rem; border-radius: 14px; animation: chatIn 0.35s ease both; }
+  .chat .ev { align-self: center; max-width: 100%; font-size: 0.78rem; color: var(--muted); background: transparent; padding: 0.1rem; }
+  .chat .out { align-self: flex-start; background: var(--blue); color: #fff; border-bottom-left-radius: 4px; }
+  .chat .in { align-self: flex-end; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-bottom-right-radius: 4px; }
+  .chat .alert { align-self: stretch; max-width: 100%; background: rgba(185,28,28,0.1); border: 1px solid rgba(185,28,28,0.35); color: var(--text); font-weight: 600; }
+  .chat .sum { align-self: stretch; max-width: 100%; background: rgba(5,150,105,0.1); border: 1px solid rgba(5,150,105,0.35); color: var(--text); }
+  @keyframes chatIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .chat > div { animation: none; } }
+
   /* ===== Work ===== */
   #work { background: var(--surface); max-width: none; }
   #work .inner { max-width: 1160px; margin: 0 auto; }
@@ -619,6 +652,51 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <h3>Speed &amp; Hosting Help</h3>
       <p>Slow sites lose customers. I set up reliable hosting and make sure your site loads fast.</p>
     </div>
+    <div class="service-card reveal">
+      <div class="service-icon">⭐</div>
+      <h3>Google Profile Fix</h3>
+      <p>Your Google listing is often the first thing customers see. I audit it, write up what to fix, and fix it. <a href="#in-action">See an example ↓</a></p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💬</div>
+      <h3>AI Missed-Call Text-Back</h3>
+      <p>When you can’t pick up, the customer gets a text in seconds, emergencies get flagged, and you get a daily summary. <a href="#in-action">See how it works ↓</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="in-action">
+  <div class="section-head reveal">
+    <div class="kicker">Services in Action</div>
+    <h2>More than a website</h2>
+    <p>Two things I do that bring in customers after the site is live. Both examples use a made-up business.</p>
+  </div>
+  <div class="action-grid">
+    <div class="demo reveal">
+      <div class="demo-top"><h3>Google Profile Fix</h3><span class="demo-note">Example business</span></div>
+      <p>I check your Google Business Profile, write up what is holding it back, then fix it. Here is what that covers.</p>
+      <div class="demo-toggle" role="group" aria-label="Before or after">
+        <button type="button" data-state="before" aria-pressed="true">Before</button>
+        <button type="button" data-state="after" aria-pressed="false">After</button>
+      </div>
+      <div class="audit-card" id="auditCard" data-state="before">
+        <div class="audit-name">Northfork Plumbing</div>
+        <div class="audit-sub">Plumber · Issaquah, WA</div>
+        <div class="audit-row"><span>Category</span><span data-b="Contractor" data-a="Plumber"></span></div>
+        <div class="audit-row"><span>Photos</span><span data-b="2 photos" data-a="24 photos of real work"></span></div>
+        <div class="audit-row"><span>Business description</span><span data-b="Blank" data-a="Written in plain words"></span></div>
+        <div class="audit-row"><span>Services listed</span><span data-b="None" data-a="8 services"></span></div>
+        <div class="audit-row"><span>Hours</span><span data-b="Missing holidays" data-a="Complete, with holidays"></span></div>
+        <div class="audit-row"><span>Reviews</span><span data-b="4 unanswered" data-a="Every review answered"></span></div>
+      </div>
+      <p class="audit-score" style="margin:0.8rem 0 0">Price: $299 one-time. You get the audit and a written list of fixes, and I make the fixes.</p>
+    </div>
+    <div class="demo reveal" id="textBackDemo">
+      <div class="demo-top"><h3>AI Missed-Call Text-Back</h3><span class="demo-note">Example business</span></div>
+      <p>A missed call is a lost customer. This texts them back in seconds, sorts what they need, and tells you right away if it is an emergency.</p>
+      <div class="chat" id="chatBox" aria-live="polite"></div>
+      <button type="button" class="demo-replay" id="chatReplay">↻ Replay</button>
+    </div>
   </div>
 </section>
 
@@ -833,7 +911,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <a href="#contact" class="btn btn-outline">Get a Quote</a>
     </div>
   </div>
-  <p class="pricing-note"><strong>Optional Care Plan — $49/month:</strong> I manage your hosting, make content updates, keep backups and give you priority support. Your site is yours with or without it.<br>Prices don't include sales tax.</p>
+  <p class="pricing-note"><strong>Other help:</strong> Google profile fix, $299 one-time. AI text-back setup, quoted per business.<br><strong>Optional Care Plan — $49/month:</strong> I manage your hosting, make content updates, keep backups and give you priority support. Your site is yours with or without it.<br>Prices don't include sales tax.</p>
 </section>
 
 <section id="compare">
@@ -1007,6 +1085,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           <option value="Starter — $499 launch">Starter site — $499 launch price</option>
           <option value="Business — $899 launch">Business site — $899 launch price</option>
           <option value="Custom — from $1,999">Custom site — from $1,999</option>
+          <option value="Google profile fix — $299">Google profile fix — $299</option>
+          <option value="AI missed-call text-back — custom quote">AI missed-call text-back — custom quote</option>
           <option value="Redesign of existing site">Redesign of my existing site</option>
           <option value="Care plan only — $49/mo">Care plan only — $49/mo</option>
         </select>
@@ -1384,6 +1464,55 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 
   ScrollTrigger.refresh();
+})();
+</script>
+
+<script>
+/* Services in action: Google profile before/after and the missed-call text-back */
+(function () {
+  var card = document.getElementById('auditCard');
+  if (card) {
+    var rows = card.querySelectorAll('[data-b]');
+    var set = function (state) {
+      card.setAttribute('data-state', state);
+      rows.forEach(function (el) { el.textContent = el.getAttribute(state === 'after' ? 'data-a' : 'data-b'); });
+      document.querySelectorAll('.demo-toggle button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-state') === state));
+      });
+    };
+    document.querySelectorAll('.demo-toggle button').forEach(function (b) {
+      b.addEventListener('click', function () { set(b.getAttribute('data-state')); });
+    });
+    set('before');
+  }
+
+  var box = document.getElementById('chatBox');
+  if (!box) return;
+  var steps = [
+    ['ev', 'Missed call · (425) 555-0142 · 6:42 PM'],
+    ['out', 'Hi, this is Northfork Plumbing. Sorry we missed your call! What’s going on?'],
+    ['in', 'Water is spraying out from under my kitchen sink'],
+    ['out', 'Got it. If you can, turn off the valve under the sink. I’m sending your details to the owner right now.'],
+    ['alert', '🚨 Emergency flagged. Owner texted at 6:43 PM.'],
+    ['sum', '<b>End-of-day summary:</b> 4 missed calls, 4 texted back, 1 emergency, 2 quote requests.']
+  ];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timers = [];
+  function add(s) { var d = document.createElement('div'); d.className = s[0]; if (s[0] === 'sum') d.innerHTML = s[1]; else d.textContent = s[1]; box.appendChild(d); }
+  function play() {
+    timers.forEach(clearTimeout); timers = []; box.innerHTML = '';
+    steps.forEach(function (s, i) {
+      if (reduce) { add(s); return; }
+      timers.push(setTimeout(function () { add(s); }, i * 1100));
+    });
+  }
+  document.getElementById('chatReplay').addEventListener('click', play);
+  var started = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting && !started) { started = true; play(); o.disconnect(); }
+    }, { threshold: 0.4 }).observe(document.getElementById('textBackDemo'));
+  } else { play(); }
 })();
 </script>
 
