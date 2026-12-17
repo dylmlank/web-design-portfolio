@@ -610,6 +610,49 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     .price-card.featured { transform: none; }
     .price-card.featured:hover { transform: translateY(-4px); }
   }
+  /* ===== Polish: everything centered, one content width, calmer rhythm ===== */
+  section { max-width: calc(1160px + 10vw); padding-top: 6rem; padding-bottom: 6rem; }
+  .section-head { margin-bottom: 3.5rem; }
+  .section-head h2::after {
+    content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; margin: 0.95rem auto 0;
+    background: linear-gradient(90deg, var(--blue), #7c3aed);
+  }
+  #ai .section-head h2::after { background: linear-gradient(90deg, #a78bfa, #60a5fa); }
+
+  /* Card rows wrap toward the middle, so a last card never sits alone on the left */
+  .services-grid, .work-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .service-card { flex: 1 1 250px; max-width: 270px; text-align: center; }
+  .service-icon { margin-left: auto; margin-right: auto; }
+  .work-grid > .work-card { flex: 1 1 380px; max-width: calc(50% - 0.875rem); }
+  .work-grid > .work-featured { flex-basis: 100%; max-width: 100%; }
+  @media (max-width: 860px) { .work-grid > .work-card { max-width: 100%; } }
+  @media (max-width: 600px) { .service-card { max-width: none; } }
+
+  /* Centered card contents; lists, tables and chats stay left so they read easily */
+  .work-info, .tst-card, .demo, .ai-menu { text-align: center; }
+  .tst-who { justify-content: center; text-align: left; }
+  .price-card .plan, .price-card .amount, .price-card .per { text-align: center; }
+  .price-card ul { align-self: center; }
+  .about-box { flex-direction: column; text-align: center; max-width: 680px; }
+  .demo-top { flex-direction: column; justify-content: center; gap: 0.3rem; }
+  .audit-card, .chat, .how, .ai-list div { text-align: left; }
+  .how { max-width: 430px; margin-left: auto; margin-right: auto; }
+  .ai-list div { text-align: center; }
+  .ai-foot { flex-direction: column; justify-content: center; text-align: center; }
+
+  /* Softer, more satisfying motion on cards and buttons */
+  .service-card, .tst-card, .work-card, .ai-list div {
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s, border-color 0.35s;
+  }
+  .service-card:hover, .tst-card:hover, .ai-list div:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--blue) 45%, var(--border));
+    box-shadow: 0 18px 48px rgba(37, 99, 235, 0.16);
+  }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  @media (prefers-reduced-motion: reduce) {
+    .service-card:hover, .tst-card:hover, .ai-list div:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -1400,6 +1443,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     .from('.hero h1 .word, .hero h1 .accent', { y: 42, opacity: 0, duration: 0.75, stagger: 0.045 }, '-=0.2')
     .from('.hero .sub', { y: 22, opacity: 0, duration: 0.6 }, '-=0.45')
     .from('.hero-actions .btn', { y: 20, opacity: 0, scale: 0.95, duration: 0.5, stagger: 0.1 }, '-=0.35')
+    .from('.hero-also', { y: 14, opacity: 0, duration: 0.45 }, '-=0.25')
     .from('.hero-points span', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08 }, '-=0.3');
 
   /* ---------- Hero blob parallax ---------- */
