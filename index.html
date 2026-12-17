@@ -85,6 +85,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
   .brand-suffix { color: var(--muted); font-weight: 600; }
   .nav-links { display: flex; gap: 1.75rem; list-style: none; align-items: center; }
+  .nav-links a { white-space: nowrap; }
   .nav-links a {
     text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.92rem;
     transition: color 0.2s;
@@ -191,7 +192,22 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .service-card p { color: var(--muted); font-size: 0.94rem; }
 
   /* ===== Services in action ===== */
-  #in-action { max-width: 1160px; }
+  #in-action { max-width: 760px; }
+  #in-action .action-grid { grid-template-columns: 1fr; }
+  .split-note { text-align: center; margin-top: 2.2rem; color: var(--muted); }
+  .split-note a, .hero-also a { color: #7c3aed; font-weight: 600; }
+  [data-theme="dark"] .split-note a, [data-theme="dark"] .hero-also a { color: #a78bfa; }
+  .hero-also { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
+  #ai { max-width: none; background: linear-gradient(160deg, #1e1b4b 0%, #172554 100%); --blue: #7c3aed; --blue-dark: #6d28d9; }
+  #ai .inner { max-width: 1160px; margin: 0 auto; }
+  #ai .section-head .kicker { color: #c4b5fd; }
+  #ai .section-head h2 { color: #fff; }
+  #ai .section-head p { color: #c7d2fe; }
+  .ai-pill { display: inline-block; margin-top: 0.9rem; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid rgba(196,181,253,0.5); color: #e0e7ff; font-size: 0.85rem; }
+  .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.75rem; align-items: start; }
+  @media (max-width: 520px) { .ai-grid { grid-template-columns: 1fr; } }
+  #ai .ai-menu { margin-top: 0; }
+  #ai .ai-list { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.75rem; align-items: start; }
   @media (max-width: 520px) { .action-grid { grid-template-columns: 1fr; } }
   .demo { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.6rem; }
@@ -574,8 +590,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     .reveal { transition: none; opacity: 1; transform: none; }
   }
 
-  /* ===== Mobile ===== */
-  @media (max-width: 768px) {
+  /* ===== Menu collapses to the button below 1100px ===== */
+  @media (max-width: 1100px) {
     .nav-links {
       display: none; position: absolute; top: 100%; left: 0; right: 0;
       background: var(--surface); border-bottom: 1px solid var(--border);
@@ -583,6 +599,10 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     }
     .nav-links.open { display: flex; }
     .menu-btn { display: block; }
+  }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 768px) {
     .brand-suffix { display: none; }
     .about-box { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
     section { padding: 3.5rem 5vw; }
@@ -601,6 +621,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <li><a href="#work">Work</a></li>
     <li><a href="#testimonials">Reviews</a></li>
     <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#ai">AI Setup</a></li>
     <li><a href="#process">Process</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
@@ -619,6 +640,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
     <a href="#pricing" class="btn btn-ghost">See Pricing</a>
   </div>
+  <p class="hero-also">Also: <a href="#ai">AI setups that text back your missed calls →</a></p>
   <div class="hero-points">
     <span>Mobile-friendly</span>
     <span>Fast turnaround</span>
@@ -634,7 +656,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 <section id="services">
   <div class="section-head reveal">
-    <div class="kicker">Services</div>
+    <div class="kicker">Web Design</div>
     <h2>Everything your business needs online</h2>
     <p>From a brand-new site to fixing up an old one — I handle the tech so you can focus on running your business.</p>
   </div>
@@ -674,19 +696,15 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <h3>Google Profile Fix</h3>
       <p>Your Google listing is often the first thing customers see. I audit it, write up what to fix, and fix it. <a href="#in-action">See an example ↓</a></p>
     </div>
-    <div class="service-card reveal">
-      <div class="service-icon">💬</div>
-      <h3>AI Missed-Call Text-Back</h3>
-      <p>When you can’t pick up, the customer gets a text in seconds, emergencies get flagged, and you get a daily summary. <a href="#in-action">See how it works ↓</a></p>
-    </div>
   </div>
+  <p class="split-note reveal">Looking for AI that answers your customers? That is a separate service. <a href="#ai">See AI setups ↓</a></p>
 </section>
 
 <section id="in-action">
   <div class="section-head reveal">
-    <div class="kicker">Services in Action</div>
-    <h2>More than a website</h2>
-    <p>Two things I do that bring in customers after the site is live. Both examples use a made-up business.</p>
+    <div class="kicker">Web Design Example</div>
+    <h2>What a Google Profile Fix looks like</h2>
+    <p>A made-up business, before and after.</p>
   </div>
   <div class="action-grid">
     <div class="demo reveal">
@@ -709,30 +727,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <p class="audit-score" id="auditScore" style="margin:0.8rem 0 0"></p>
       <p style="color:var(--muted);font-size:0.88rem;margin:0.5rem 0 0">$299 one-time: the audit, the written list, and the fixes themselves.</p>
     </div>
-    <div class="demo reveal" id="textBackDemo">
-      <div class="demo-top"><h3>AI Missed-Call Text-Back</h3><span class="demo-note">Example business</span></div>
-      <p>When you are on a job and cannot pick up, the caller usually calls someone else. This answers for you:</p>
-      <ol class="how">
-        <li>A call goes unanswered, and a text goes back to the caller within seconds.</li>
-        <li>The AI finds out what they need and how urgent it is.</li>
-        <li>Emergencies text you right away. Everything else is in your end-of-day summary.</li>
-      </ol>
-      <div class="chat" id="chatBox" aria-live="polite"></div>
-      <button type="button" class="demo-replay" id="chatReplay">↻ Replay</button>
-    </div>
-  </div>
-  <div class="demo ai-menu reveal">
-    <h3>What a custom AI setup can include</h3>
-    <p>Every business is different, so I quote AI work per business. You pick what fits. Here is what I can set up:</p>
-    <div class="ai-list">
-      <div><b>Missed-call text-back</b><span>Callers you miss get a friendly text within seconds.</span></div>
-      <div><b>Website and form replies</b><span>Someone fills out your contact form and gets an instant answer, even at 10 PM.</span></div>
-      <div><b>Lead sorting</b><span>Each inquiry is tagged by what they need and how urgent it is.</span></div>
-      <div><b>Emergency alerts</b><span>Urgent requests text you right away so you can call back first.</span></div>
-      <div><b>End-of-day summary</b><span>One short message: who called, what they needed, and who is waiting.</span></div>
-      <div><b>Quote follow-up</b><span>A polite nudge to people who asked for a quote and went quiet.</span></div>
-    </div>
-    <div class="ai-foot"><span>Priced per business after a free conversation about what you actually need.</span><a href="#contact" class="btn btn-primary">Ask about AI setup</a></div>
   </div>
 </section>
 
@@ -947,7 +941,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <a href="#contact" class="btn btn-outline">Get a Quote</a>
     </div>
   </div>
-  <p class="pricing-note"><strong>Other help:</strong> Google profile fix, $299 one-time. AI text-back setup, quoted per business.<br><strong>Optional Care Plan — $49/month:</strong> I manage your hosting, make content updates, keep backups and give you priority support. Your site is yours with or without it.<br>Prices don't include sales tax.</p>
+  <p class="pricing-note"><strong>Other help:</strong> Google profile fix, $299 one-time.<br><strong>Optional Care Plan — $49/month:</strong> I manage your hosting, make content updates, keep backups and give you priority support. Your site is yours with or without it.<br>Prices don't include sales tax.</p>
 </section>
 
 <section id="compare">
@@ -1005,6 +999,43 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         </tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="inner">
+    <div class="section-head reveal">
+      <div class="kicker">AI Setup</div>
+      <h2>AI that answers when you can’t</h2>
+      <p>This is separate from web design. It works with the phone number and website you already have, whether or not I built your site.</p>
+      <span class="ai-pill">Priced per business · free conversation first</span>
+    </div>
+    <div class="ai-grid">
+      <div class="demo reveal" id="textBackDemo">
+        <div class="demo-top"><h3>AI Missed-Call Text-Back</h3><span class="demo-note">Example business</span></div>
+        <p>When you are on a job and cannot pick up, the caller usually calls someone else. This answers for you:</p>
+        <ol class="how">
+          <li>A call goes unanswered, and a text goes back to the caller within seconds.</li>
+          <li>The AI finds out what they need and how urgent it is.</li>
+          <li>Emergencies text you right away. Everything else is in your end-of-day summary.</li>
+        </ol>
+        <div class="chat" id="chatBox" aria-live="polite"></div>
+        <button type="button" class="demo-replay" id="chatReplay">↻ Replay</button>
+      </div>
+    <div class="demo ai-menu reveal">
+      <h3>What a custom AI setup can include</h3>
+      <p>Every business is different, so I quote AI work per business. You pick what fits. Here is what I can set up:</p>
+      <div class="ai-list">
+        <div><b>Missed-call text-back</b><span>Callers you miss get a friendly text within seconds.</span></div>
+        <div><b>Website and form replies</b><span>Someone fills out your contact form and gets an instant answer, even at 10 PM.</span></div>
+        <div><b>Lead sorting</b><span>Each inquiry is tagged by what they need and how urgent it is.</span></div>
+        <div><b>Emergency alerts</b><span>Urgent requests text you right away so you can call back first.</span></div>
+        <div><b>End-of-day summary</b><span>One short message: who called, what they needed, and who is waiting.</span></div>
+        <div><b>Quote follow-up</b><span>A polite nudge to people who asked for a quote and went quiet.</span></div>
+      </div>
+      <div class="ai-foot"><span>Priced per business after a free conversation about what you actually need.</span><a href="#contact" class="btn btn-primary">Ask about AI setup</a></div>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -1118,13 +1149,17 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         <label for="qf-budget">What are you looking for?</label>
         <select id="qf-budget" name="package">
           <option value="Not sure yet">Not sure yet — help me pick</option>
-          <option value="Starter — $499 launch">Starter site — $499 launch price</option>
-          <option value="Business — $899 launch">Business site — $899 launch price</option>
-          <option value="Custom — from $1,999">Custom site — from $1,999</option>
-          <option value="Google profile fix — $299">Google profile fix — $299</option>
-          <option value="AI missed-call text-back — custom quote">AI missed-call text-back — custom quote</option>
-          <option value="Redesign of existing site">Redesign of my existing site</option>
-          <option value="Care plan only — $49/mo">Care plan only — $49/mo</option>
+          <optgroup label="Web design">
+            <option value="Starter — $499 launch">Starter site — $499 launch price</option>
+            <option value="Business — $899 launch">Business site — $899 launch price</option>
+            <option value="Custom — from $1,999">Custom site — from $1,999</option>
+            <option value="Redesign of existing site">Redesign of my existing site</option>
+            <option value="Google profile fix — $299">Google profile fix — $299</option>
+            <option value="Care plan only — $49/mo">Care plan only — $49/mo</option>
+          </optgroup>
+          <optgroup label="AI setup">
+            <option value="AI setup — custom quote">AI setup — priced per business</option>
+          </optgroup>
         </select>
       </div>
       <div class="field">
