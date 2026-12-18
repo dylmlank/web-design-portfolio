@@ -192,20 +192,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .service-card p { color: var(--muted); font-size: 0.94rem; }
 
   /* ===== Services in action ===== */
-  .split-note { text-align: center; margin-top: 2.2rem; color: var(--muted); }
-  .split-note a, .hero-also a { color: #7c3aed; font-weight: 600; }
-  [data-theme="dark"] .split-note a, [data-theme="dark"] .hero-also a { color: #a78bfa; }
-  .hero-also { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
-  #ai { max-width: none; background: linear-gradient(160deg, #1e1b4b 0%, #172554 100%); --blue: #7c3aed; --blue-dark: #6d28d9; }
-  #ai .inner { max-width: 1160px; margin: 0 auto; }
-  #ai .section-head .kicker { color: #c4b5fd; }
-  #ai .section-head h2 { color: #fff; }
-  #ai .section-head p { color: #c7d2fe; }
-  .ai-pill { display: inline-block; margin-top: 0.9rem; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid rgba(196,181,253,0.5); color: #e0e7ff; font-size: 0.85rem; }
-  .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.75rem; align-items: start; }
-  @media (max-width: 520px) { .ai-grid { grid-template-columns: 1fr; } }
-  #ai .ai-menu { margin-top: 0; }
-  #ai .ai-list { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.75rem; align-items: start; }
   @media (max-width: 520px) { .action-grid { grid-template-columns: 1fr; } }
   .demo { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.6rem; }
@@ -232,28 +218,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .how { list-style: none; counter-reset: how; display: grid; gap: 0.45rem; margin: 0 0 1rem; padding: 0; }
   .how li { counter-increment: how; font-size: 0.9rem; color: var(--text); display: flex; gap: 0.6rem; align-items: baseline; }
   .how li::before { content: counter(how); flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-  .ai-menu { margin-top: 1.75rem; }
-  .ai-menu h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--heading); margin-bottom: 0.3rem; }
-  .ai-menu > p { color: var(--muted); margin-bottom: 1.2rem; }
-  .ai-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-bottom: 1.3rem; }
-  .ai-list div { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; background: var(--bg); }
-  .ai-list b { display: block; color: var(--heading); margin-bottom: 0.2rem; }
-  .ai-list span { font-size: 0.9rem; color: var(--muted); }
-  .ai-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: space-between; }
-  .ai-foot span { color: var(--muted); font-size: 0.92rem; }
-  .ai-how { margin-top: 2.2rem; text-align: center; }
-  .ai-how h3 { font-family: var(--font-display); font-size: 1.45rem; color: #fff; margin-bottom: 0.4rem; }
-  .ai-how-sub { color: #c7d2fe; max-width: 640px; margin: 0 auto 1.6rem; }
-  .ai-steps { list-style: none; counter-reset: aistep; padding: 0; margin: 0; display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-  .ai-steps li { counter-increment: aistep; background: rgba(255,255,255,0.06); border: 1px solid rgba(196,181,253,0.25);
-    border-radius: 14px; padding: 1.1rem 1rem 1.2rem; text-align: center; }
-  .ai-steps li::before { content: counter(aistep); display: inline-flex; align-items: center; justify-content: center;
-    width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #7c3aed; color: #fff; font-weight: 700;
-    font-size: 0.9rem; margin-bottom: 0.6rem; }
-  .ai-steps b { display: block; color: #fff; margin-bottom: 0.35rem; }
-  .ai-steps span { color: #c7d2fe; font-size: 0.9rem; }
-  .ai-how-cost { color: #e0e7ff; max-width: 680px; margin: 1.6rem auto 0; font-size: 0.95rem; }
 
   /* ===== Work ===== */
   #work { background: var(--surface); max-width: none; }
@@ -620,7 +584,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; margin: 0.95rem auto 0;
     background: linear-gradient(90deg, var(--blue), #7c3aed);
   }
-  #ai .section-head h2::after { background: linear-gradient(90deg, #a78bfa, #60a5fa); }
 
   /* Card rows wrap toward the middle, so a last card never sits alone on the left */
   .services-grid, .work-grid { display: flex; flex-wrap: wrap; justify-content: center; }
@@ -632,29 +595,26 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   @media (max-width: 600px) { .service-card { max-width: none; } }
 
   /* Centered card contents; lists, tables and chats stay left so they read easily */
-  .work-info, .tst-card, .demo, .ai-menu { text-align: center; }
+  .work-info, .tst-card { text-align: center; }
   .tst-who { justify-content: center; text-align: left; }
   .price-card .plan, .price-card .was, .price-card .amount, .price-card .per { text-align: center; }
   .price-card ul { align-self: center; }
   .about-box { flex-direction: column; text-align: center; max-width: 680px; }
   .demo-top { flex-direction: column; justify-content: center; gap: 0.3rem; }
-  .chat, .how, .ai-list div { text-align: left; }
   .how { max-width: 430px; margin-left: auto; margin-right: auto; }
-  .ai-list div { text-align: center; }
-  .ai-foot { flex-direction: column; justify-content: center; text-align: center; }
 
   /* Softer, more satisfying motion on cards and buttons */
-  .service-card, .tst-card, .work-card, .ai-list div {
+  .service-card, .tst-card, .work-card {
     transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s, border-color 0.35s;
   }
-  .service-card:hover, .tst-card:hover, .ai-list div:hover {
+  .service-card:hover, .tst-card:hover {
     transform: translateY(-6px);
     border-color: color-mix(in srgb, var(--blue) 45%, var(--border));
     box-shadow: 0 18px 48px rgba(37, 99, 235, 0.16);
   }
   .btn:active { transform: translateY(0) scale(0.98); }
   @media (prefers-reduced-motion: reduce) {
-    .service-card:hover, .tst-card:hover, .ai-list div:hover { transform: none; }
+    .service-card:hover, .tst-card:hover { transform: none; }
   }
 </style>
 </head>
@@ -667,7 +627,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <li><a href="#work">Work</a></li>
     <li><a href="#testimonials">Reviews</a></li>
     <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#ai">AI Setup</a></li>
     <li><a href="#process">Process</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
@@ -686,7 +645,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
     <a href="#pricing" class="btn btn-ghost">See Pricing</a>
   </div>
-  <p class="hero-also">Also: <a href="#ai">AI setups that text back your missed calls →</a></p>
   <div class="hero-points">
     <span>Mobile-friendly</span>
     <span>Fast turnaround</span>
@@ -738,7 +696,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <p>Slow sites lose customers. I set up reliable hosting and make sure your site loads fast.</p>
     </div>
   </div>
-  <p class="split-note reveal">Looking for AI that answers your customers? That is a separate service. <a href="#ai">See AI setups ↓</a></p>
 </section>
 
 <section id="work">
@@ -1015,55 +972,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   </div>
 </section>
 
-<section id="ai">
-  <div class="inner">
-    <div class="section-head reveal">
-      <div class="kicker">AI Setup</div>
-      <h2>AI that answers when you can’t</h2>
-      <p>This is separate from web design. It works with the phone number and website you already have, whether or not I built your site.</p>
-      <span class="ai-pill">Priced per business · free conversation first</span>
-    </div>
-    <div class="ai-grid">
-      <div class="demo reveal" id="textBackDemo">
-        <div class="demo-top"><h3>AI Missed-Call Text-Back</h3><span class="demo-note">Example business</span></div>
-        <p>When you are on a job and cannot pick up, the caller usually calls someone else. This answers for you:</p>
-        <ol class="how">
-          <li>A call goes unanswered, and a text goes back to the caller within seconds.</li>
-          <li>The AI finds out what they need and how urgent it is.</li>
-          <li>Emergencies text you right away. Everything else is in your end-of-day summary.</li>
-        </ol>
-        <div class="chat" id="chatBox" aria-live="polite"></div>
-        <button type="button" class="demo-replay" id="chatReplay">↻ Replay</button>
-      </div>
-    <div class="demo ai-menu reveal">
-      <h3>What a custom AI setup can include</h3>
-      <p>Every business is different, so I quote AI work per business. You pick what fits. Here is what I can set up:</p>
-      <div class="ai-list">
-        <div><b>Missed-call text-back</b><span>Callers you miss get a friendly text within seconds.</span></div>
-        <div><b>Website and form replies</b><span>Someone fills out your contact form and gets an instant answer, even at 10 PM.</span></div>
-        <div><b>Lead sorting</b><span>Each inquiry is tagged by what they need and how urgent it is.</span></div>
-        <div><b>Emergency alerts</b><span>Urgent requests text you right away so you can call back first.</span></div>
-        <div><b>End-of-day summary</b><span>One short message: who called, what they needed, and who is waiting.</span></div>
-        <div><b>Quote follow-up</b><span>A polite nudge to people who asked for a quote and went quiet.</span></div>
-      </div>
-      <div class="ai-foot"><span>Priced per business after a free conversation about what you actually need.</span><a href="#contact" class="btn btn-primary">Ask about AI setup</a></div>
-    </div>
-    </div>
-    <div class="ai-how reveal">
-      <h3>How I set it up</h3>
-      <p class="ai-how-sub">You keep your phone number and your website. I do the setup, and nothing goes live until you’ve tried it yourself.</p>
-      <ol class="ai-steps">
-        <li><b>Free call</b><span>About 20 minutes. We go over how calls and messages reach you now, what slips through, and what you want handled.</span></li>
-        <li><b>I write the replies with you</b><span>The texts sound like your business, not a robot. You decide what counts as urgent and what can wait for the summary.</span></li>
-        <li><b>I connect it to your number</b><span>Your number stays the same. Calls you don’t answer are forwarded to a texting line I set up for your business.</span></li>
-        <li><b>We test it together</b><span>I call and text it like a customer until it answers the way you want.</span></li>
-        <li><b>It goes live, and I keep an eye on it</b><span>I check in after the first weeks and tweak the replies. You can pause or turn it off any time.</span></li>
-      </ol>
-      <p class="ai-how-cost"><b>What it costs:</b> after the free call you get a written quote with a one-time setup price, plus any monthly cost for the texting line, before anything is set up.</p>
-    </div>
-  </div>
-</section>
-
 <section id="process">
   <div class="inner">
     <div class="section-head reveal">
@@ -1180,9 +1088,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             <option value="Custom — from $1,999">Custom site — from $1,999</option>
             <option value="Redesign of existing site">Redesign of my existing site</option>
             <option value="Care plan only — $49/mo">Care plan only — $49/mo</option>
-          </optgroup>
-          <optgroup label="AI setup">
-            <option value="AI setup — custom quote">AI setup — priced per business</option>
           </optgroup>
         </select>
       </div>
@@ -1424,7 +1329,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     .from('.hero h1 .word, .hero h1 .accent', { y: 42, opacity: 0, duration: 0.75, stagger: 0.045 }, '-=0.2')
     .from('.hero .sub', { y: 22, opacity: 0, duration: 0.6 }, '-=0.45')
     .from('.hero-actions .btn', { y: 20, opacity: 0, scale: 0.95, duration: 0.5, stagger: 0.1 }, '-=0.35')
-    .from('.hero-also', { y: 14, opacity: 0, duration: 0.45 }, '-=0.25')
     .from('.hero-points span', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08 }, '-=0.3');
 
   /* ---------- Hero blob parallax ---------- */
@@ -1563,39 +1467,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 })();
 </script>
 
-<script>
-/* AI section: the missed-call text-back demo */
-(function () {
-  var box = document.getElementById('chatBox');
-  if (!box) return;
-  var steps = [
-    ['ev', '6:42 PM · Missed call from (425) 555-0142'],
-    ['out', '<small>Automatic text, sent in seconds</small>Hi, this is Northfork Plumbing. Sorry we missed your call! What’s going on?'],
-    ['in', '<small>Customer</small>Water is spraying out from under my kitchen sink'],
-    ['tag', 'AI sorted it: Plumbing · Leak · Urgent'],
-    ['out', '<small>Automatic text</small>Got it. If you can, turn off the valve under the sink. I’m sending your details to the owner right now.'],
-    ['alert', '<small>Text to the owner, 6:43 PM</small>🚨 Emergency: kitchen sink leak, (425) 555-0142. Call back now.'],
-    ['sum', '<small>Owner’s end-of-day summary</small>4 missed calls, 4 texted back, 1 emergency, 2 quote requests.']
-  ];
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timers = [];
-  function add(s) { var d = document.createElement('div'); d.className = s[0]; d.innerHTML = s[1]; box.appendChild(d); }
-  function play() {
-    timers.forEach(clearTimeout); timers = []; box.innerHTML = '';
-    steps.forEach(function (s, i) {
-      if (reduce) { add(s); return; }
-      timers.push(setTimeout(function () { add(s); }, i * 1100));
-    });
-  }
-  document.getElementById('chatReplay').addEventListener('click', play);
-  var started = false;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e, o) {
-      if (e[0].isIntersecting && !started) { started = true; play(); o.disconnect(); }
-    }, { threshold: 0.4 }).observe(document.getElementById('textBackDemo'));
-  } else { play(); }
-})();
-</script>
 
 </body>
 </html>
