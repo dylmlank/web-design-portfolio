@@ -192,8 +192,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .service-card p { color: var(--muted); font-size: 0.94rem; }
 
   /* ===== Services in action ===== */
-  #in-action { max-width: 760px; }
-  #in-action .action-grid { grid-template-columns: 1fr; }
   .split-note { text-align: center; margin-top: 2.2rem; color: var(--muted); }
   .split-note a, .hero-also a { color: #7c3aed; font-weight: 600; }
   [data-theme="dark"] .split-note a, [data-theme="dark"] .hero-also a { color: #a78bfa; }
@@ -220,15 +218,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .demo-toggle button[aria-pressed="true"] { background: var(--blue); color: #fff; }
   .demo-replay { border: 1px solid var(--border); margin-top: 1rem; }
   .demo-replay:hover { color: var(--blue); border-color: var(--blue); }
-  .audit-card { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
-  .audit-name { font-weight: 700; color: var(--heading); }
-  .audit-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; }
-  .audit-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--border); font-size: 0.92rem; }
-  .audit-row span:first-child { color: var(--muted); }
-  .audit-row span:last-child { font-weight: 600; text-align: right; }
-  .audit-card[data-state="before"] .audit-row span:last-child { color: #b91c1c; }
-  .audit-card[data-state="after"] .audit-row span:last-child { color: var(--green); }
-  .audit-score { margin-top: 0.8rem; font-size: 0.85rem; color: var(--muted); }
   .chat { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: 1rem; min-height: 330px; display: flex; flex-direction: column; gap: 0.6rem; }
   .chat > div { max-width: 86%; font-size: 0.9rem; padding: 0.55rem 0.8rem; border-radius: 14px; animation: chatIn 0.35s ease both; }
   .chat .ev { align-self: center; max-width: 100%; font-size: 0.78rem; color: var(--muted); background: transparent; padding: 0.1rem; }
@@ -243,9 +232,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .how { list-style: none; counter-reset: how; display: grid; gap: 0.45rem; margin: 0 0 1rem; padding: 0; }
   .how li { counter-increment: how; font-size: 0.9rem; color: var(--text); display: flex; gap: 0.6rem; align-items: baseline; }
   .how li::before { content: counter(how); flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-  .audit-card[data-state="before"] .audit-row span:last-child::before { content: "✗ "; }
-  .audit-card[data-state="after"] .audit-row span:last-child::before { content: "✓ "; }
-  .audit-score { font-weight: 600; }
   .ai-menu { margin-top: 1.75rem; }
   .ai-menu h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--heading); margin-bottom: 0.3rem; }
   .ai-menu > p { color: var(--muted); margin-bottom: 1.2rem; }
@@ -255,6 +241,19 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .ai-list span { font-size: 0.9rem; color: var(--muted); }
   .ai-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: space-between; }
   .ai-foot span { color: var(--muted); font-size: 0.92rem; }
+  .ai-how { margin-top: 2.2rem; text-align: center; }
+  .ai-how h3 { font-family: var(--font-display); font-size: 1.45rem; color: #fff; margin-bottom: 0.4rem; }
+  .ai-how-sub { color: #c7d2fe; max-width: 640px; margin: 0 auto 1.6rem; }
+  .ai-steps { list-style: none; counter-reset: aistep; padding: 0; margin: 0; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .ai-steps li { counter-increment: aistep; background: rgba(255,255,255,0.06); border: 1px solid rgba(196,181,253,0.25);
+    border-radius: 14px; padding: 1.1rem 1rem 1.2rem; text-align: center; }
+  .ai-steps li::before { content: counter(aistep); display: inline-flex; align-items: center; justify-content: center;
+    width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #7c3aed; color: #fff; font-weight: 700;
+    font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .ai-steps b { display: block; color: #fff; margin-bottom: 0.35rem; }
+  .ai-steps span { color: #c7d2fe; font-size: 0.9rem; }
+  .ai-how-cost { color: #e0e7ff; max-width: 680px; margin: 1.6rem auto 0; font-size: 0.95rem; }
 
   /* ===== Work ===== */
   #work { background: var(--surface); max-width: none; }
@@ -364,6 +363,10 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   .btn-outline { border: 2px solid var(--blue); color: var(--blue); background: transparent; }
   .btn-outline:hover { background: rgba(37,99,235,0.06); }
   .price-card .per s { white-space: nowrap; }
+  .price-card .was { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
+  .price-card .was s { font-weight: 600; text-decoration-thickness: 2px; text-decoration-color: #dc2626; }
+  .price-card .was + .amount { margin-top: 0.1rem; }
+  .price-card .save { color: var(--green); font-weight: 700; white-space: nowrap; }
   .pricing-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
   .founding-offer {
     text-align: center; max-width: 560px; margin: -1.5rem auto 2.5rem;
@@ -631,11 +634,11 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   /* Centered card contents; lists, tables and chats stay left so they read easily */
   .work-info, .tst-card, .demo, .ai-menu { text-align: center; }
   .tst-who { justify-content: center; text-align: left; }
-  .price-card .plan, .price-card .amount, .price-card .per { text-align: center; }
+  .price-card .plan, .price-card .was, .price-card .amount, .price-card .per { text-align: center; }
   .price-card ul { align-self: center; }
   .about-box { flex-direction: column; text-align: center; max-width: 680px; }
   .demo-top { flex-direction: column; justify-content: center; gap: 0.3rem; }
-  .audit-card, .chat, .how, .ai-list div { text-align: left; }
+  .chat, .how, .ai-list div { text-align: left; }
   .how { max-width: 430px; margin-left: auto; margin-right: auto; }
   .ai-list div { text-align: center; }
   .ai-foot { flex-direction: column; justify-content: center; text-align: center; }
@@ -734,43 +737,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <h3>Speed &amp; Hosting Help</h3>
       <p>Slow sites lose customers. I set up reliable hosting and make sure your site loads fast.</p>
     </div>
-    <div class="service-card reveal">
-      <div class="service-icon">⭐</div>
-      <h3>Google Profile Fix</h3>
-      <p>Your Google listing is often the first thing customers see. I audit it, write up what to fix, and fix it. <a href="#in-action">See an example ↓</a></p>
-    </div>
   </div>
   <p class="split-note reveal">Looking for AI that answers your customers? That is a separate service. <a href="#ai">See AI setups ↓</a></p>
-</section>
-
-<section id="in-action">
-  <div class="section-head reveal">
-    <div class="kicker">Web Design Example</div>
-    <h2>What a Google Profile Fix looks like</h2>
-    <p>A made-up business, before and after.</p>
-  </div>
-  <div class="action-grid">
-    <div class="demo reveal">
-      <div class="demo-top"><h3>Google Profile Fix</h3><span class="demo-note">Example business</span></div>
-      <p>When someone searches for your kind of business, your Google listing is what they see first. I audit it, send you a written list of what is holding it back, then fix it. Flip between Before and After to see the difference.</p>
-      <div class="demo-toggle" role="group" aria-label="Before or after">
-        <button type="button" data-state="before" aria-pressed="true">Before</button>
-        <button type="button" data-state="after" aria-pressed="false">After</button>
-      </div>
-      <div class="audit-card" id="auditCard" data-state="before">
-        <div class="audit-name">Northfork Plumbing</div>
-        <div class="audit-sub">Plumber · Issaquah, WA</div>
-        <div class="audit-row"><span>Category</span><span data-b="Contractor" data-a="Plumber"></span></div>
-        <div class="audit-row"><span>Photos</span><span data-b="2 photos" data-a="24 photos of real work"></span></div>
-        <div class="audit-row"><span>Business description</span><span data-b="Blank" data-a="Written in plain words"></span></div>
-        <div class="audit-row"><span>Services listed</span><span data-b="None" data-a="8 services"></span></div>
-        <div class="audit-row"><span>Hours</span><span data-b="Missing holidays" data-a="Complete, with holidays"></span></div>
-        <div class="audit-row"><span>Reviews</span><span data-b="4 unanswered" data-a="Every review answered"></span></div>
-      </div>
-      <p class="audit-score" id="auditScore" style="margin:0.8rem 0 0"></p>
-      <p style="color:var(--muted);font-size:0.88rem;margin:0.5rem 0 0">$299 one-time: the audit, the written list, and the fixes themselves.</p>
-    </div>
-  </div>
 </section>
 
 <section id="work">
@@ -940,12 +908,13 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <h2>Simple, honest pricing</h2>
     <p>Your price depends on two things: how many pages you need, and whether you need online booking or ordering. You get a fixed written quote before any work starts.</p>
   </div>
-  <p class="founding-offer reveal"><strong>Founding-client offer:</strong> the Starter and Business prices are launch prices for my first 3 local businesses.</p>
+  <p class="founding-offer reveal"><strong>Founding-client offer:</strong> I’m taking on my first 3 local businesses at launch prices. After that, the regular prices apply: $799 for Starter and $1,299 for Business.</p>
   <div class="pricing-grid">
     <div class="price-card reveal">
       <div class="plan">Starter</div>
+      <div class="was">Regular price <s>$799</s></div>
       <div class="amount">$499</div>
-      <div class="per">one-time launch price</div>
+      <div class="per">one-time launch price · <span class="save">you save $300</span></div>
       <ul>
         <li>1-page website (landing page)</li>
         <li>Mobile-friendly design</li>
@@ -958,8 +927,9 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <div class="price-card featured reveal">
       <div class="popular-badge">Most Popular</div>
       <div class="plan">Business</div>
+      <div class="was">Regular price <s>$1,299</s></div>
       <div class="amount">$899</div>
-      <div class="per">one-time launch price</div>
+      <div class="per">one-time launch price · <span class="save">you save $400</span></div>
       <ul>
         <li>Up to 5 pages (Home, About, Services…)</li>
         <li>Custom design matched to your brand</li>
@@ -984,7 +954,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <a href="#contact" class="btn btn-outline">Get a Quote</a>
     </div>
   </div>
-  <p class="pricing-note"><strong>Other help:</strong> Google profile fix, $299 one-time.<br><strong>Optional Care Plan — $49/month:</strong> I manage your hosting, make content updates, keep backups and give you priority support. Your site is yours with or without it.<br>Prices don't include sales tax.</p>
+  <p class="pricing-note"><strong>Optional Care Plan — $49/month:</strong> I manage your hosting, make content updates, keep backups and give you priority support. Your site is yours with or without it.<br>Prices don't include sales tax.</p>
 </section>
 
 <section id="compare">
@@ -1078,6 +1048,18 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       </div>
       <div class="ai-foot"><span>Priced per business after a free conversation about what you actually need.</span><a href="#contact" class="btn btn-primary">Ask about AI setup</a></div>
     </div>
+    </div>
+    <div class="ai-how reveal">
+      <h3>How I set it up</h3>
+      <p class="ai-how-sub">You keep your phone number and your website. I do the setup, and nothing goes live until you’ve tried it yourself.</p>
+      <ol class="ai-steps">
+        <li><b>Free call</b><span>About 20 minutes. We go over how calls and messages reach you now, what slips through, and what you want handled.</span></li>
+        <li><b>I write the replies with you</b><span>The texts sound like your business, not a robot. You decide what counts as urgent and what can wait for the summary.</span></li>
+        <li><b>I connect it to your number</b><span>Your number stays the same. Calls you don’t answer are forwarded to a texting line I set up for your business.</span></li>
+        <li><b>We test it together</b><span>I call and text it like a customer until it answers the way you want.</span></li>
+        <li><b>It goes live, and I keep an eye on it</b><span>I check in after the first weeks and tweak the replies. You can pause or turn it off any time.</span></li>
+      </ol>
+      <p class="ai-how-cost"><b>What it costs:</b> after the free call you get a written quote with a one-time setup price, plus any monthly cost for the texting line, before anything is set up.</p>
     </div>
   </div>
 </section>
@@ -1197,7 +1179,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             <option value="Business — $899 launch">Business site — $899 launch price</option>
             <option value="Custom — from $1,999">Custom site — from $1,999</option>
             <option value="Redesign of existing site">Redesign of my existing site</option>
-            <option value="Google profile fix — $299">Google profile fix — $299</option>
             <option value="Care plan only — $49/mo">Care plan only — $49/mo</option>
           </optgroup>
           <optgroup label="AI setup">
@@ -1583,26 +1564,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>
 
 <script>
-/* Services in action: Google profile before/after and the missed-call text-back */
+/* AI section: the missed-call text-back demo */
 (function () {
-  var card = document.getElementById('auditCard');
-  if (card) {
-    var rows = card.querySelectorAll('[data-b]');
-    var set = function (state) {
-      card.setAttribute('data-state', state);
-      rows.forEach(function (el) { el.textContent = el.getAttribute(state === 'after' ? 'data-a' : 'data-b'); });
-      var sc = document.getElementById('auditScore');
-      if (sc) sc.textContent = state === 'after' ? 'Checklist: 6 of 6 fixed' : 'Checklist: 0 of 6 fixed';
-      document.querySelectorAll('.demo-toggle button').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-state') === state));
-      });
-    };
-    document.querySelectorAll('.demo-toggle button').forEach(function (b) {
-      b.addEventListener('click', function () { set(b.getAttribute('data-state')); });
-    });
-    set('before');
-  }
-
   var box = document.getElementById('chatBox');
   if (!box) return;
   var steps = [
